@@ -288,6 +288,80 @@ h3{font-size:20px}
 .sid-msg{margin:0;min-height:1.4em;font-weight:600}
 .send-st{margin:8px 0 0;font-size:14px;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:6px 10px;display:inline-block}
 @media (max-width:420px){.top-in{gap:6px}.icon-btn{padding:4px 7px;font-size:14px}.logo{font-size:19px}}
+/* ===== 놀이: 모험 지도 ===== */
+.adv-banner{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#FFE7A3,#FFD0DA)}
+.adv-banner .em{font-size:40px}.adv-banner b{font-family:var(--f-display);font-weight:400;font-size:20px;display:block}.adv-banner small{color:var(--muted);font-size:14px}
+.adv-banner .go{margin-left:auto;font-family:var(--f-display);border:2.5px solid var(--ink);border-radius:12px;background:var(--sun);padding:2px 10px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.adv-head{display:flex;gap:16px;align-items:center;padding:18px 20px;background:var(--sub-soft)}
+.adv-head .big{font-size:64px;line-height:1;animation:bob 2.4s ease-in-out infinite}.adv-head p{margin:4px 0}
+.adv-sem{text-align:center;margin-top:8px}
+.adv-path{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:18px 0 8px}
+.adv-path::before{content:"";position:absolute;top:10px;bottom:10px;left:50%;border-left:6px dotted #C9B98F;transform:translateX(-50%)}
+.adv-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink);transform:translateX(var(--x,0));width:150px;text-align:center}
+.adv-node .dot{width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--f-display);font-size:30px;background:#fff;box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.adv-node.open .dot{background:var(--sub);animation:pulse 1.6s ease-in-out infinite}
+.adv-node.clear .dot{background:#FFF3C4;font-size:36px}
+.adv-node.lock .dot{background:#E4E7EE;font-size:24px}.adv-node.lock .nm{opacity:.55}
+.adv-node.boss .dot{width:88px;height:88px;font-size:44px;background:#E3D5FF}
+.adv-node .nm{font-size:14px;line-height:1.3;background:rgba(255,255,255,.85);border-radius:8px;padding:0 6px;word-break:keep-all}
+.adv-node .st{font-size:14px;color:#E8A400;min-height:1em}
+.adv-node .me{position:absolute;top:-16px;left:6px;font-size:36px;animation:bob 1.2s ease-in-out infinite}
+.adv-node:active .dot{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.play-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.hearts{font-size:26px;letter-spacing:2px}
+.pdots{display:flex;gap:6px}.pdots i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}.pdots i.ok{background:#2FCB82}.pdots i.no{background:#FF8FA3}
+.stage-hero{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--sub-soft)}
+.stage-hero .mascot{font-size:58px;line-height:1}
+.stage-hero .bubble{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-family:var(--f-display);font-size:18px;word-break:keep-all}
+.stage-hero .bubble::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:12px solid var(--ink);border-left:0}
+.stage-hero.boss{background:#EDE4FF}
+.boss-side{text-align:center;min-width:76px}.boss-face{font-size:52px;line-height:1}
+.hp{height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:4px}.hp i{display:block;height:100%;width:100%;background:#FF5C5C;transition:width .4s}
+.jump{animation:jump .5s}.shake{animation:shake .45s}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px) rotate(-6deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti span{position:absolute;top:-40px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.stk-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.stk-row .chip{align-self:flex-start;text-decoration:none;color:inherit}
+.stk-grid{display:flex;flex-wrap:wrap;gap:6px}
+.stk{width:46px;height:46px;display:grid;place-items:center;font-size:26px;border:2.5px dashed #B9C6D6;border-radius:12px;background:#fff;filter:grayscale(1);opacity:.6}
+.stk.have{border:2.5px solid var(--ink);filter:none;opacity:1;background:#FFF3C4}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.badge{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px;background:#fff;opacity:.5}.badge.have{opacity:1;background:var(--sun)}
+/* ===== 놀이: 체험 ===== */
+.sim h2{margin-bottom:6px}.sim .row{margin:8px 0}
+.sim-stage{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.sim-drag{touch-action:none;cursor:grab;user-select:none}.sim-drag svg{max-width:100%;height:auto;display:block}
+.sim-read{font-size:17px;line-height:1.7}.bigf{font-family:var(--f-display);font-size:32px;line-height:1.3}
+.sim-read .fr{font-size:28px}
+#pie path,#pie circle{cursor:pointer}
+.base-ctl{display:flex;flex-wrap:wrap;gap:10px}.base-ctl>div{display:flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;background:#fff}
+.blocks{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;align-items:flex-end}
+.bcol{display:flex;flex-direction:column;gap:4px}.bcol small{color:var(--muted)}
+.bwrap{display:flex;flex-wrap:wrap;gap:3px;max-width:240px;align-items:flex-end}
+.b{display:inline-block;border:1.5px solid var(--ink);border-radius:2px}
+.b1{width:12px;height:12px;background:#FFD23F}.b10{width:12px;height:84px;background:repeating-linear-gradient(#4DA8FF 0 7px,var(--ink) 7px 8.4px)}
+.b100{width:56px;height:56px;background:repeating-linear-gradient(90deg,transparent 0 4.6px,rgba(43,45,66,.5) 4.6px 5.6px),repeating-linear-gradient(#2FCB82 0 4.6px,rgba(43,45,66,.5) 4.6px 5.6px)}
+.b1000{width:40px;height:40px;background:#FF8FA3;box-shadow:4px -4px 0 #E26A80,4px -4px 0 1.5px var(--ink)}
+.arr{display:flex;flex-direction:column;gap:2px;font-size:26px;line-height:1.2;margin:10px 0}
+.move-ops .btn{font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(3,46px);gap:4px;margin:4px 0}.cgrid button{height:46px;border:2.5px solid var(--ink);border-radius:8px;background:#FFE7A3;font-family:var(--f-display);font-size:22px}.cgrid button.z{background:#fff}
+.hg{display:grid;gap:8px}.keys{display:flex;flex-wrap:wrap;gap:5px}
+.keys button{min-width:42px;height:42px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;font-size:22px;font-family:var(--f-display)}
+.keys button.on{background:var(--sun)}
+.syl{font-family:var(--f-display);font-size:110px;line-height:1;width:160px;height:160px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.ord-done{background:#EFFFF6;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px 8px 34px;min-height:44px;margin:8px 0}
+.ord-cards{display:grid;gap:8px}.choice.wrong{animation:shake .45s}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media (max-width:520px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mcard{height:84px;border:3px solid var(--ink);border-radius:14px;background:var(--sub);box-shadow:3px 3px 0 var(--ink);font-size:20px;position:relative;padding:4px}
+.mcard .front{display:none;font-size:34px;word-break:break-all}.mcard .front.en{font-family:var(--f-en);font-size:18px}
+.mcard .back{font-size:34px}
+.mcard.up{background:#fff}.mcard.up .front{display:block}.mcard.up .back{display:none}
+.mcard.got{background:#DFF7E9;opacity:.75}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;margin:8px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -307,7 +381,12 @@ h3{font-size:20px}
    askOnStart : true면 처음 들어올 때 학번을 물어봐요. */
 const CONFIG = {
   sheetUrl: 'https://script.google.com/macros/s/AKfycbzV-juafpNezlv-RY68lvXx7aUHGmrGsQ2zuLgX3Ez8Bta9T-nlZO67tnvAZk36vrb5/exec',
-  askOnStart: true
+  askOnStart: true,
+  /* 단원별 유튜브 영상: 단원 번호(예: 'm3u6')와 영상 주소를 넣으세요. 여러 개도 돼요.
+     예) 'm3u6': [{ url: 'https://youtu.be/영상아이디', title: '분수란 무엇일까?' }],
+     단원 번호는 앱 주소창의 #u-m3u6-learn 에서 'm3u6' 부분이에요. */
+  videos: {
+  }
 };
 
 </script>
@@ -3626,6 +3705,7 @@ function viewHome(){
    <div class="grades">${[1,2,3,4,5,6].map(g=>{const c=['🌱','🌷','🌳','🚀','🔭','🎓'][g-1];const n=DB[g].kor.length+DB[g].math.length+DB[g].eng.length;return `<a class="grade-card g${g}" href="#g${g}" style="text-decoration:none;color:inherit"><div class="big">${c}</div><div class="lbl">${g}학년</div><div class="sm">${n}개 단원</div></a>`;}).join('')}</div>
    <div class="tools">
      <a class="tool sticker" href="#note" style="text-decoration:none;color:inherit"><span class="em">📒</span><div><b>오답 노트</b><span>틀린 문제 ${note}개 다시 풀기</span></div></a>
+     <a class="tool sticker" href="#stickers" style="text-decoration:none;color:inherit"><span class="em">🏅</span><div><b>스티커 도감</b><span>모험 지도에서 모은 스티커 보기</span></div></a>
      <button type="button" class="tool sticker" id="openSet"><span class="em">🔊</span><div><b>영어 발음 설정</b><span>목소리와 빠르기 고르기</span></div></button>
      ${sheetOn()?`<button type="button" class="tool sticker" id="openWho"><span class="em">👤</span><div><b>${Student.get()?Student.label(Student.get()):'학번 입력하기'}</b><span>${Student.get()?'학번 바꾸기':'시험 점수가 선생님께 전송돼요'}</span></div></button>`:''}
    </div>
@@ -3646,6 +3726,7 @@ function viewSubject(g,s){
   const S=SUBJ[s];setTop([['처음','home'],[g+'학년','g'+g],[S.name]],s);
   const sems=semesters(g,s);
   $app().innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h1>${S.face} ${g}학년 ${S.name}</h1></div>
+   <a class="adv-banner sticker" href="#adv-${g}-${s}" style="text-decoration:none;color:inherit"><span class="em">🗺️</span><div><b>모험 지도로 놀면서 풀기</b><small>단계를 깨고 스티커를 모아요! 마지막엔 보스 문제 대왕이 기다려요.</small></div><span class="go">GO ▶</span></a>
    ${sems.map((sem,si)=>`<div class="sem-title"><span class="chip">${sem}</span></div>
    <div class="units">${DB[g][s].filter(u=>u.sem===sem).map(u=>`<a class="unit sticker" href="#u-${u.id}-${s==='eng'?'words':'learn'}" style="text-decoration:none;color:inherit"><span class="no">${u.no}</span><div><b>${u.title}</b><small>${u.goal}</small></div>${stars(best(u.id))}</a>`).join('')}
      <a class="unit sticker" href="#u-X${g}${s}${si+1}-test" style="text-decoration:none;color:inherit;background:var(--sun)"><span class="no" style="background:#fff">🏆</span><div><b>${sem} 종합 평가</b><small>여러 단원을 섞어서 시험 보기 · 인쇄</small></div>${stars(best('X'+g+s+(si+1)))}</a></div>`).join('')}
@@ -3659,6 +3740,7 @@ function viewUnit(id,tab){
   const tabs=u.noLearn?[['test','📝 시험 보기'],['practice','✏️ 연습하기'],['print','🖨️ 시험지 만들기']]:
     u.subj==='eng'?[['words','🃏 단어 카드'],['memo','🧠 외우기'],['practice','✏️ 연습하기'],['test','📝 시험 보기'],['print','🖨️ 시험지']]:
     [['learn','📖 개념 익히기'],['practice','✏️ 연습하기'],['test','📝 시험 보기'],['print','🖨️ 시험지']];
+  if(!u.noLearn){if(simOf(u))tabs.push(['sim','🧪 체험']);if(u.subj==='eng')tabs.push(['game','🎮 게임']);tabs.push(['video','📺 영상']);}
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   setTop([['처음','home'],[u.grade+'학년','g'+u.grade],[S.name,'g'+u.grade+'-'+u.subj],[u.title]],u.subj);
   $app().innerHTML=`<div class="stack">
@@ -3667,7 +3749,7 @@ function viewUnit(id,tab){
    <div class="tabs" role="tablist">${tabs.map(t=>`<a role="tab" class="tab" href="#u-${u.id}-${t[0]}" aria-selected="${t[0]===tab}" style="text-decoration:none;color:inherit">${t[1]}</a>`).join('')}</div>
    <section class="panel sticker" id="panel"></section></div>`;
   const p=document.getElementById('panel');
-  ({learn:panelLearn,words:panelWords,memo:panelMemo,practice:panelPractice,test:panelTest,print:panelPrint})[tab](u,p);
+  ({learn:panelLearn,words:panelWords,memo:panelMemo,practice:panelPractice,test:panelTest,print:panelPrint,sim:panelSim,game:panelGame,video:panelVideo})[tab](u,p);
 }
 function panelLearn(u,p){
   p.innerHTML=`<div class="concept">${u.concept.map(c=>`<div class="concept-card"><h3>${c.t}</h3>${c.h}</div>`).join('')}
@@ -3909,6 +3991,9 @@ function route(){
   else if((m=hs.match(/^g(\d)$/)))viewGrade(+m[1]);
   else if((m=hs.match(/^g(\d)-(kor|math|eng)$/)))viewSubject(+m[1],m[2]);
   else if((m=hs.match(/^u-([A-Za-z0-9]+)-(\w+)$/)))viewUnit(m[1],m[2]);
+  else if((m=hs.match(/^adv-(\d)-(kor|math|eng)$/)))viewAdv(+m[1],m[2]);
+  else if((m=hs.match(/^play-([A-Za-z0-9]+)$/)))viewPlay(m[1]);
+  else if(hs==='stickers')viewStickers();
   else viewHome();
 }
 window.addEventListener('DOMContentLoaded',()=>{
@@ -3921,6 +4006,187 @@ window.addEventListener('DOMContentLoaded',()=>{
   route();
   if(sheetOn()){Sync.flush();if(CONFIG.askOnStart&&!Student.get()&&!sessionStorageGet('asked')){sessionStorageSet('asked');openLogin(()=>{if(curHash==='home')viewHome();});}}
 });
+
+</script>
+<script>
+/* ===== 놀이: 모험 지도 · 체험(시뮬레이션) · 영상 ===== */
+'use strict';
+/* ---------- 공통 ---------- */
+const STK=['🦄','🐳','🦖','🍩','🚀','🌈','🐙','🦋','🍉','🎈','🐧','🌻','🍓','🦁','🐼','🍦','⭐','🐬','🎸','🧁','🐢','🌵','🍄','🦜','🐝','🍒','🛸','🐨','🎨','🍕','🐞','🌙','🦒','🍪','🐹','🎡','🦉','🍭','🐠','🦩','🐿️','🍋','🪐','🦔','🐣','🍇','🧸','🐋'];
+const advStar=id=>Store.get('adv_'+id,0);
+const stickerOf=id=>id.startsWith('X')?'👑':STK[parseInt(keyHash(id),36)%STK.length];
+const CHEER=['좋아요!','정답!','멋져요!','척척박사네요!','최고예요!','훌륭해요!'],OOPS=['괜찮아요, 다음엔 맞힐 거예요!','아깝다! 하트 하나가 사라졌어요.','천천히 다시 읽어 봐요.'];
+function celebrate(list=['🎉','⭐','🎊','✨','💖']){const box=h('<div class="confetti" aria-hidden="true"></div>');for(let i=0;i<26;i++){const s=document.createElement('span');s.textContent=pick(list);s.style.left=R(2,96)+'%';s.style.animationDelay=(Math.random()*.5)+'s';s.style.fontSize=R(18,34)+'px';box.appendChild(s);}document.body.appendChild(box);setTimeout(()=>box.remove(),2600);}
+const ptIn=(el,e)=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r.width,r.height];};
+function onDrag(el,fn){el.style.touchAction='none';let on=false;el.addEventListener('pointerdown',e=>{on=true;try{el.setPointerCapture(e.pointerId);}catch(_){}fn(e);});el.addEventListener('pointermove',e=>{if(on)fn(e);});['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>on=false));}
+const okBox=(t,face='🎉')=>`<div class="fb ok"><div class="face">${face}</div><div><b>${t}</b></div></div>`;
+
+/* ---------- 모험 지도 ---------- */
+function advStages(g,s){return semesters(g,s).map((sem,si)=>({sem,units:DB[g][s].filter(u=>u.sem===sem),boss:'X'+g+s+(si+1)}));}
+function viewAdv(g,s){
+  const S=SUBJ[s];setTop([['처음','home'],[g+'학년','g'+g],[S.name,'g'+g+'-'+s],['모험 지도']],s);
+  const st=advStages(g,s);let total=0,got=0,cur=null;
+  const sems=st.map(x=>{let open=true;const nodes=x.units.map((u,i)=>{const sc=advStar(u.id);total++;if(sc)got++;const o=open;if(o&&!sc&&!cur)cur=u.id;open=o&&sc>0;
+      return `<a class="adv-node ${sc?'clear':o?'open':'lock'}" style="--x:${[0,70,0,-70][i%4]}px" href="${o?'#play-'+u.id:'#adv-'+g+'-'+s}" data-lock="${o?'':'1'}"><span class="dot">${sc?stickerOf(u.id):o?u.no:'🔒'}</span><span class="nm">${u.title}</span><span class="st">${sc?'★'.repeat(sc)+'☆'.repeat(3-sc):''}</span>${cur===u.id?`<span class="me">${S.face}</span>`:''}</a>`;}).join('');
+    const bs=advStar(x.boss);total++;if(bs)got++;const bo=open;if(bo&&!bs&&!cur)cur=x.boss;
+    return `<div class="adv-sem"><span class="chip">${x.sem}</span></div><div class="adv-path">${nodes}<a class="adv-node boss ${bs?'clear':bo?'open':'lock'}" href="${bo?'#play-'+x.boss:'#adv-'+g+'-'+s}" data-lock="${bo?'':'1'}"><span class="dot">${bs?'👑':bo?'👾':'🔒'}</span><span class="nm">${x.sem} 보스 · 문제 대왕</span><span class="st">${bs?'★'.repeat(bs)+'☆'.repeat(3-bs):''}</span>${cur===x.boss?`<span class="me">${S.face}</span>`:''}</a></div>`;}).join('');
+  $app().innerHTML=`<div class="stack"><section class="adv-head sticker"><div class="big">${S.face}</div><div><h1>${g}학년 ${S.name} 모험</h1><p>${S.pal}와 함께 단계를 하나씩 깨 보아요! 한 단계는 ${'5'}문제, 하트는 3개예요. 깨면 스티커를 받아요.</p><p><b>스티커 ${got} / ${total}</b> · <a href="#stickers">🏅 스티커 도감</a></p></div></section>${sems}</div>`;
+  $app().querySelectorAll('.adv-node[data-lock="1"]').forEach(a=>a.addEventListener('click',()=>toast('앞 단계를 먼저 깨야 열려요 🔒')));
+  const me=$app().querySelector('.me');if(me)setTimeout(()=>me.parentElement.scrollIntoView({block:'center',behavior:'smooth'}),200);
+}
+function viewPlay(id){
+  const u=getUnit(id);if(!u){go('home');return;}
+  const boss=!!u.mix,N=boss?8:5,S=SUBJ[u.subj],back='adv-'+u.grade+'-'+u.subj;
+  setTop([['처음','home'],[u.grade+'학년','g'+u.grade],[S.name,'g'+u.grade+'-'+u.subj],['모험 지도',back],[boss?'보스':u.title]],u.subj);
+  const qs=genQs(u,N).slice(0,N);qs.forEach(q=>q.subj=u.subj);
+  let i=0,hearts=3,combo=0,right=0;
+  $app().innerHTML=`<div class="stack play"><div class="play-top sticker"><div class="hearts" id="hearts"></div><div class="pdots" id="pdots">${qs.map(()=>'<i></i>').join('')}</div></div>
+   <div class="stage-hero sticker ${boss?'boss':''}"><div class="mascot" id="mascot">${S.face}</div><div class="bubble" id="bubble">${boss?'문제 대왕이 나타났어요! 문제를 맞혀서 물리쳐요!':`${u.title}! 시작해 볼까요?`}</div>${boss?'<div class="boss-side"><div class="boss-face" id="bossFace">👾</div><div class="hp"><i id="hp"></i></div></div>':''}</div>
+   <div id="pq"></div></div>`;
+  const $=s=>$app().querySelector(s);
+  const anim=(el,c)=>{el.classList.remove('jump','shake');void el.offsetWidth;el.classList.add(c);};
+  const say=(t,c)=>{$('#bubble').textContent=t;anim($('#mascot'),c);};
+  const drawHearts=()=>{$('#hearts').innerHTML='❤️'.repeat(hearts)+'🤍'.repeat(3-hearts);};drawHearts();
+  if(!qs.length){$('#pq').innerHTML='<p>이 단계의 문제를 준비하지 못했어요.</p>';return;}
+  function next(){
+    if(hearts<=0)return end(false);if(i>=qs.length)return end(true);
+    const q=qs[i];const card=QuestionCard(q,{num:i+1,mode:'practice',onDone:(api,ok,tries)=>{
+      const perfect=ok&&tries===1;const dot=$('#pdots').children[i];
+      if(perfect){right++;combo++;dot.className='ok';say(combo>=3?`${combo}연속 정답! 🔥`:pick(CHEER),'jump');if(boss){$('#hp').style.width=(100-right/qs.length*100)+'%';anim($('#bossFace'),'shake');}}
+      else{hearts--;combo=0;dot.className='no';drawHearts();say(hearts?pick(OOPS):'앗, 하트를 모두 썼어요!','shake');}
+      i++;const b=h(`<div class="row"><button type="button" class="btn sub">${hearts<=0||i>=qs.length?'결과 보기 🏁':'다음 문제 ▶'}</button></div>`);b.firstChild.onclick=next;card.el.querySelector('.q-act').appendChild(b);b.firstChild.focus({preventScroll:true});}});
+    const box=$('#pq');box.innerHTML='';box.appendChild(card.el);box.scrollIntoView({block:'nearest'});
+  }
+  function end(win){
+    const prev=advStar(id),first=win&&!prev;if(win&&hearts>prev)Store.set('adv_'+id,hearts);
+    const st=advStages(u.grade,u.subj);let nxt=null;st.forEach(x=>{const ids=[...x.units.map(v=>v.id),x.boss];const k=ids.indexOf(id);if(k>=0&&k<ids.length-1)nxt=ids[k+1];});
+    $('#pq').innerHTML=`<div class="result sticker">${win?`<div class="medal">${first?stickerOf(id):'🏁'}</div><div class="pt">${boss?'문제 대왕을 물리쳤어요!':'단계 성공!'}</div><div class="stars">${'★'.repeat(hearts)}${'☆'.repeat(3-hearts)}</div><p>${qs.length}문제 중 ${right}문제를 한 번에 맞혔어요.${first?'<br><b>새 스티커를 받았어요!</b>':''}</p>`:`<div class="medal">💫</div><div class="pt">아쉬워요!</div><p>하트를 모두 썼어요. 개념을 살펴보고 다시 도전해요!</p>`}
+     <div class="row" style="justify-content:center"><a class="btn" href="#${back}" style="text-decoration:none;color:inherit">🗺️ 지도</a><button type="button" class="btn" id="again">다시 하기</button>${win&&nxt?`<a class="btn primary" href="#play-${nxt}" style="text-decoration:none;color:inherit">다음 단계 ▶</a>`:''}${!win&&!boss?`<a class="btn" href="#u-${id}-${u.subj==='eng'?'words':'learn'}" style="text-decoration:none;color:inherit">개념 보기</a>`:''}</div></div>`;
+    $('#again').onclick=()=>viewPlay(id);say(win?(first?'스티커 도감에 붙여 두었어요!':'또 해냈어요!'):'괜찮아요, 다시 해 봐요!',win?'jump':'shake');
+    if(win)celebrate(first?[stickerOf(id),'⭐','🎉','✨']:undefined);window.scrollTo({top:0,behavior:'smooth'});
+  }
+  next();
+}
+function viewStickers(){
+  setTop([['처음','home'],['스티커 도감']]);let got=0,total=0;
+  const body=[1,2,3,4,5,6].map(g=>`<h2>${g}학년</h2>`+['kor','math','eng'].map(s=>{const st=advStages(g,s);const items=st.flatMap(x=>[...x.units.map(u=>[u.id,u.title]),[x.boss,x.sem+' 보스']]);
+    return `<div class="stk-row"><a class="chip" href="#adv-${g}-${s}">${SUBJ[s].face} ${SUBJ[s].name}</a><div class="stk-grid">${items.map(([id,t])=>{total++;const sc=advStar(id);if(sc)got++;return `<span class="stk ${sc?'have':''}" title="${esc(t)}">${sc?stickerOf(id):'❔'}</span>`;}).join('')}</div></div>`;}).join('')).join('');
+  const badges=[[1,'첫 스티커','🌱'],[10,'스티커 10개','🥉'],[30,'스티커 30개','🥈'],[60,'스티커 60개','🥇'],[100,'스티커 100개','💎']];
+  $app().innerHTML=`<div class="stack"><section class="adv-head sticker"><div class="big">🏅</div><div><h1>스티커 도감</h1><p>모험 지도에서 단계를 깨면 스티커가 생겨요. 보스를 물리치면 👑!</p><p><b>${got} / ${total}</b></p><div class="badges">${badges.map(([n,t,e])=>`<span class="badge ${got>=n?'have':''}">${got>=n?e:'🔒'} ${t}</span>`).join('')}</div></div></section>${body}</div>`;
+}
+
+/* ---------- 체험(시뮬레이션) ---------- */
+const SIM_UNITS={clock:['m1u8','m2u10','m3u5'],frac:['m3u6','m3u10','m4u7','m5u4','m5u5','m5u8'],base:['m1u5','m1u6','m1u7','m2u1','m2u3','m2u7','m3u1'],array:['m2u6','m2u8','m3u3','m3u4','m3u8'],angle:['m3u2','m4u2','m4u8'],move:['m4u4'],cube:['m5u11','m6u6','m6u9'],circle:['m3u9','m6u11'],bar:['m2u11','m3u12','m4u5'],hangul:['k1u1','k1u2'],order:['k2u6','k4u7','k6u2']};
+const simOf=u=>Object.keys(SIM_UNITS).find(k=>SIM_UNITS[k].includes(u.id));
+const SIM_NAME={clock:'🕐 시계 돌리기',frac:'🍕 분수 피자',base:'🧱 수 모형 놀이',array:'🍓 곱셈 배열',angle:'📐 각도 재기',move:'🔄 도형 움직이기',cube:'🧊 쌓기나무',circle:'⭕ 원 키우기',bar:'📊 그래프 만들기',hangul:'🔤 글자 만들기',order:'🧩 차례 맞추기'};
+function panelSim(u,p){const k=simOf(u);if(!k){p.innerHTML='<p>이 단원에는 체험 활동이 없어요.</p>';return;}p.innerHTML=`<div class="sim"><h2>${SIM_NAME[k]}</h2><div id="simBody"></div></div>`;SIMS[k](u,p.querySelector('#simBody'));}
+const SIMS={
+ clock(u,el){const step=u.id==='m1u8'?30:u.grade<=2?5:1;let t=R(1,11)*60,goal=null;
+  el.innerHTML=`<p class="muted">빨간 긴바늘을 손가락이나 마우스로 끌어 돌려 보세요. 짧은바늘도 따라 움직여요.</p><div class="sim-stage"><div id="ck" class="sim-drag" style="width:230px"></div><div class="sim-read" id="rd"></div></div><div class="row"><button type="button" class="btn small" id="hm">◀ 1시간</button><button type="button" class="btn small" id="hp">1시간 ▶</button><button type="button" class="btn small sub" id="gq">🎯 문제 내 줘</button></div><div id="gm"></div>`;
+  const ck=el.querySelector('#ck');
+  const draw=()=>{const H=Math.floor(t/60)%12||12,m=t%60;ck.innerHTML=clockSVG(H,m,230);el.querySelector('#rd').innerHTML=`<b>${H}시${m?' '+m+'분':''}</b>`;
+   if(goal!=null&&t===goal){el.querySelector('#gm').innerHTML=okBox(`맞았어요! ${H}시${m?' '+m+'분':''}`);goal=null;celebrate();}};
+  onDrag(ck,e=>{const [x,y,w,hh]=ptIn(ck.querySelector('svg')||ck,e);let a=Math.atan2(x-w/2,hh/2-y)*180/Math.PI;if(a<0)a+=360;const m=(Math.round(a/6/step)*step)%60,pm=t%60;let H=Math.floor(t/60);if(pm>=45&&m<=15&&m!==pm)H++;else if(pm<=15&&m>=45&&m!==pm)H--;t=((H*60+m)%720+720)%720;draw();});
+  el.querySelector('#hm').onclick=()=>{t=(t+660)%720;draw();};el.querySelector('#hp').onclick=()=>{t=(t+60)%720;draw();};
+  el.querySelector('#gq').onclick=()=>{goal=R(0,11)*60+R(0,60/step-1)*step;if(goal===t)goal=(goal+60)%720;const H=Math.floor(goal/60)%12||12,m=goal%60;el.querySelector('#gm').innerHTML=`<div class="fb no"><div class="face">🎯</div><div><b>${H}시${m?' '+m+'분':''}을 만들어 보세요!</b></div></div>`;};
+  draw();},
+ frac(u,el){let d=4;const on=new Set();
+  el.innerHTML=`<p class="muted">조각을 눌러 색칠해 보세요. 전체를 똑같이 나눈 것 중 칠한 조각이 몇인지가 분수예요.</p><div class="row"><button type="button" class="btn small" id="dm">− 조각</button><span id="dn" class="chip"></span><button type="button" class="btn small" id="dp">+ 조각</button><button type="button" class="btn small" id="all">모두 칠하기</button><button type="button" class="btn small" id="clr">지우기</button></div><div class="sim-stage"><div id="pie"></div><div class="sim-read" id="rd"></div></div><div id="bar"></div>`;
+  const draw=()=>{const c=110,r=100;let g='';for(let i=0;i<d;i++){const a1=i/d*2*Math.PI-Math.PI/2,a2=(i+1)/d*2*Math.PI-Math.PI/2;g+=d===1?`<circle data-i="0" cx="${c}" cy="${c}" r="${r}" fill="${on.has(0)?'#FFB84D':'#fff'}" stroke="${INK}" stroke-width="3"/>`:`<path data-i="${i}" d="M${c},${c} L${c+r*Math.cos(a1)},${c+r*Math.sin(a1)} A${r},${r} 0 ${1/d>.5?1:0} 1 ${c+r*Math.cos(a2)},${c+r*Math.sin(a2)} Z" fill="${on.has(i)?'#FFB84D':'#FFF6DA'}" stroke="${INK}" stroke-width="3"/>`;}
+   el.querySelector('#pie').innerHTML=svg(220,220,g+(on.size?'':`<text x="110" y="116" text-anchor="middle" font-size="16" fill="${INK}">눌러 보세요</text>`));el.querySelector('#dn').textContent=d+'조각';
+   const n=on.size;el.querySelector('#rd').innerHTML=`<div class="bigf">${F(n,d)}</div>${n&&gcd(n,d)>1?`<div>= ${fx(n,d)} (약분)</div>`:''}${[2,4,5,10].includes(d)&&u.grade>=3?`<div>= ${dec(n/d,2)} (소수)</div>`:''}${n===d?'<div>= 1 (전체)</div>':''}`;
+   el.querySelector('#bar').innerHTML=svg(300,50,range(0,d-1).map(i=>`<rect x="${10+i*280/d}" y="5" width="${280/d}" height="40" fill="${i<n?'#FFB84D':'#fff'}" stroke="${INK}" stroke-width="2.5"/>`).join(''));};
+  el.querySelector('#pie').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const i=+t.dataset.i;on.has(i)?on.delete(i):on.add(i);draw();});
+  el.querySelector('#dm').onclick=()=>{if(d>1){d--;on.clear();draw();}};el.querySelector('#dp').onclick=()=>{if(d<12){d++;on.clear();draw();}};
+  el.querySelector('#all').onclick=()=>{range(0,d-1).forEach(i=>on.add(i));draw();};el.querySelector('#clr').onclick=()=>{on.clear();draw();};draw();},
+ base(u,el){const big=u.id==='m2u7';const cols=big?[1000,100,10,1]:u.grade>=2||u.id==='m1u6'?[100,10,1]:[10,1];const nm2={1000:'천',100:'백',10:'십',1:'일'};const c={1000:0,100:0,10:0,1:0};let goal=null;
+  el.innerHTML=`<p class="muted">버튼으로 수 모형을 놓아 보세요. 낱개 10개는 묶어서 한 칸 위로 올릴 수 있어요.</p><div class="base-ctl">${cols.map(v=>`<div><b>${nm2[v]}</b><button type="button" class="btn small" data-a="${v}">+</button><button type="button" class="btn small" data-s="${v}">−</button></div>`).join('')}</div><div id="blocks" class="blocks"></div><div class="sim-read" id="rd"></div><div class="row"><button type="button" class="btn small" id="tie">🎀 10개 묶기</button><button type="button" class="btn small sub" id="gq">🎯 문제 내 줘</button></div><div id="gm"></div>`;
+  const val=()=>cols.reduce((s,v)=>s+v*c[v],0);
+  const draw=()=>{const B=el.querySelector('#blocks');B.innerHTML=cols.map(v=>`<div class="bcol"><small>${nm2[v]} ${c[v]}개</small><div class="bwrap">${range(1,c[v]).map(()=>`<span class="b b${v}"></span>`).join('')}</div></div>`).join('');
+   const n=val();el.querySelector('#rd').innerHTML=`<div class="bigf">${fmt(n)}</div><div>${n?sinoRead(n):'영'}</div>`;if(goal!=null&&n===goal&&cols.every(v=>c[v]<10)){el.querySelector('#gm').innerHTML=okBox(`${fmt(goal)}을(를) 만들었어요!`);goal=null;celebrate();}};
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),s=e.target.closest('[data-s]');if(a){const v=+a.dataset.a;if(c[v]<19)c[v]++;draw();}if(s){const v=+s.dataset.s;if(c[v]>0)c[v]--;draw();}});
+  el.querySelector('#tie').onclick=()=>{let done=false;for(let k=cols.length-1;k>0;k--){const v=cols[k];if(c[v]>=10){c[v]-=10;c[cols[k-1]]++;done=true;break;}}toast(done?'10개를 묶어 한 칸 위로!':'10개가 모인 칸이 없어요');draw();};
+  el.querySelector('#gq').onclick=()=>{const mx=cols[0]*10-1;goal=R(Math.min(11,mx),mx);el.querySelector('#gm').innerHTML=`<div class="fb no"><div class="face">🎯</div><div><b>${fmt(goal)}을(를) 수 모형으로 만들어 보세요!</b></div></div>`;};draw();},
+ array(u,el){let r=3,c=4;const em=pick(['🍓','🍪','🌸','⭐','🐥','🍎','🎈']);
+  el.innerHTML=`<p class="muted">한 줄에 놓는 개수와 줄 수를 바꾸어 보세요. 곱셈과 나눗셈이 한눈에 보여요.</p><div class="row"><span>한 줄에</span><button type="button" class="btn small" data-k="c-">−</button><b id="cv"></b><button type="button" class="btn small" data-k="c+">+</button><span>줄 수</span><button type="button" class="btn small" data-k="r-">−</button><b id="rv"></b><button type="button" class="btn small" data-k="r+">+</button></div><div id="grid" class="arr"></div><div class="sim-read" id="rd"></div>`;
+  const draw=()=>{el.querySelector('#cv').textContent=c+'개';el.querySelector('#rv').textContent=r+'줄';el.querySelector('#grid').innerHTML=range(1,r).map(()=>`<div>${em.repeat(c)}</div>`).join('');el.querySelector('#rd').innerHTML=`<div class="bigf">${c} × ${r} = ${c*r}</div><div>${c}개씩 ${r}줄은 ${c*r}개</div><div class="muted">${c*r} ÷ ${c} = ${r} &nbsp; ${c*r} ÷ ${r} = ${c}</div>`;};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='c+'&&c<9)c++;if(k==='c-'&&c>1)c--;if(k==='r+'&&r<9)r++;if(k==='r-'&&r>1)r--;draw();});draw();},
+ angle(u,el){let a=60,goal=null;
+  el.innerHTML=`<p class="muted">빨간 변의 끝을 끌어 각을 만들어 보세요.</p><div id="pr" class="sim-drag" style="max-width:340px"></div><div class="sim-read" id="rd"></div><div class="row"><button type="button" class="btn small sub" id="gq">🎯 문제 내 줘</button></div><div id="gm"></div>`;
+  const pr=el.querySelector('#pr');
+  const draw=()=>{const cx=170,cy=180,R0=150;let g=`<path d="M${cx-R0},${cy} A${R0},${R0} 0 0 1 ${cx+R0},${cy} Z" fill="#E9F6FF" stroke="${INK}" stroke-width="2.5"/>`;
+   for(let d=0;d<=180;d+=10){const t=d*Math.PI/180,l=d%30?10:18;g+=`<line x1="${cx+Math.cos(t)*R0}" y1="${cy-Math.sin(t)*R0}" x2="${cx+Math.cos(t)*(R0-l)}" y2="${cy-Math.sin(t)*(R0-l)}" stroke="${INK}" stroke-width="2"/>`;if(d%30===0)g+=`<text x="${cx+Math.cos(t)*(R0-32)}" y="${cy-Math.sin(t)*(R0-32)+5}" text-anchor="middle" font-size="13" fill="${INK}">${d}</text>`;}
+   const t=a*Math.PI/180;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+R0}" y2="${cy}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M${cx+40},${cy} A40,40 0 0 0 ${cx+Math.cos(t)*40},${cy-Math.sin(t)*40}" fill="none" stroke="#FF5C5C" stroke-width="3"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(t)*R0}" y2="${cy-Math.sin(t)*R0}" stroke="#FF5C5C" stroke-width="5" stroke-linecap="round"/><circle cx="${cx+Math.cos(t)*R0}" cy="${cy-Math.sin(t)*R0}" r="11" fill="#FF5C5C" stroke="${INK}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="5" fill="${INK}"/>`;
+   pr.innerHTML=svg(340,200,g);const ty=a===0?'':a<90?'예각':a===90?'직각':a<180?'둔각':'평각(일직선)';el.querySelector('#rd').innerHTML=`<div class="bigf">${a}°</div><div>${ty}</div>`;
+   if(goal!=null&&Math.abs(a-goal)<=2){el.querySelector('#gm').innerHTML=okBox(`${goal}° 성공!`);goal=null;celebrate();}};
+  onDrag(pr,e=>{const [x,y,w]=ptIn(pr,e);const s=w/340;let d=Math.round(Math.atan2(180*s-y,x-170*s)*180/Math.PI);if(d<0)d=d<-90?180:0;a=Math.max(0,Math.min(180,d));draw();});
+  el.querySelector('#gq').onclick=()=>{goal=pick([30,45,60,75,90,110,120,135,150]);el.querySelector('#gm').innerHTML=`<div class="fb no"><div class="face">🎯</div><div><b>${goal}°를 만들어 보세요! (${goal<90?'예각':goal===90?'직각':'둔각'})</b></div></div>`;};draw();},
+ move(u,el){let pts=FPTS.map(p=>p.slice()),hist=[],target=null;
+  const OP={'밀기':p=>p,'왼쪽(오른쪽)으로 뒤집기':([x,y])=>[100-x,y],'위쪽(아래쪽)으로 뒤집기':([x,y])=>[x,100-y],'시계 방향으로 90° 돌리기':([x,y])=>[100-y,x],'시계 반대 방향으로 90° 돌리기':([x,y])=>[y,100-x]};
+  const shape=(ps,col)=>svg(120,120,`<rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#B9C6D6" stroke-dasharray="5 4"/><polygon points="${ps.map(([x,y])=>`${10+x}, ${10+y}`).join(' ')}" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`);
+  const sig=ps=>ps.map(p=>p.map(v=>Math.round(v)).join(',')).sort().join(' ');
+  el.innerHTML=`<p class="muted">버튼을 눌러 도형을 움직여 보세요. 밀기는 모양이 바뀌지 않아요.</p><div class="row move-ops">${Object.keys(OP).map(k=>`<button type="button" class="btn small" data-op="${k}">${k}</button>`).join('')}</div><div class="sim-stage"><div><small>지금 모양</small><div id="now"></div></div><div id="tg"></div></div><div id="hs" class="muted"></div><div class="row"><button type="button" class="btn small" id="rs">처음으로</button><button type="button" class="btn small sub" id="gq">🎯 문제 내 줘</button></div><div id="gm"></div>`;
+  const draw=()=>{el.querySelector('#now').innerHTML=shape(pts,'#4DA8FF');el.querySelector('#hs').textContent=hist.length?'움직인 차례: '+hist.join(' → '):'';
+   el.querySelector('#tg').innerHTML=target?`<small>만들 모양</small>${shape(target.p,'#FFD23F')}`:'';if(target&&sig(pts)===sig(target.p)){el.querySelector('#gm').innerHTML=okBox('똑같은 모양이 되었어요!');target=null;celebrate();el.querySelector('#tg').innerHTML='';}};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;const k=b.dataset.op;pts=pts.map(OP[k]);hist.push({'밀기':'밀기','왼쪽(오른쪽)으로 뒤집기':'좌우 뒤집기','위쪽(아래쪽)으로 뒤집기':'위아래 뒤집기','시계 방향으로 90° 돌리기':'↻ 90°','시계 반대 방향으로 90° 돌리기':'↺ 90°'}[k]);if(k==='밀기')toast('밀기: 위치만 바뀌고 모양은 그대로예요');draw();});
+  el.querySelector('#rs').onclick=()=>{pts=FPTS.map(p=>p.slice());hist=[];draw();};
+  el.querySelector('#gq').onclick=()=>{pts=FPTS.map(p=>p.slice());hist=[];let p=FPTS.map(q=>q.slice());const ks=Object.keys(OP).slice(1);const seq=sample(ks,R(1,2));seq.forEach(k=>p=p.map(OP[k]));if(sig(p)===sig(pts))p=p.map(OP[ks[0]]);target={p};el.querySelector('#gm').innerHTML=`<div class="fb no"><div class="face">🎯</div><div><b>노란 모양과 똑같이 만들어 보세요!</b></div></div>`;draw();};draw();},
+ cube(u,el){const g=[[1,2,0],[2,1,1],[3,1,0]];
+  el.innerHTML=`<p class="muted">위에서 본 모양의 칸을 누르면 그 자리의 쌓기나무가 하나씩 늘어나요. (4개 다음은 0개)</p><div class="sim-stage"><div><small>위에서 본 모양</small><div id="tg2" class="cgrid"></div><small>▲ 앞</small></div><div id="iso"></div></div><div class="sim-read" id="rd"></div>`;
+  const draw=()=>{el.querySelector('#tg2').innerHTML=g.map((row,i)=>row.map((v,j)=>`<button type="button" data-c="${i},${j}" class="${v?'':'z'}">${v||''}</button>`).join('')).join('');
+   const s=24,ox=130,oy=118;let p='';const face=(pts,f)=>`<polygon points="${pts.map(q=>q.join(',')).join(' ')}" fill="${f}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+   const cells=[];g.forEach((row,i)=>row.forEach((v,j)=>{for(let k=0;k<v;k++)cells.push([i,j,k]);}));cells.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]);
+   cells.forEach(([i,j,k])=>{const X=ox+(j-i)*s*.87,Y=oy+(j+i)*s*.5-k*s,w=.87*s;p+=face([[X,Y-s],[X+w,Y-.5*s],[X,Y],[X-w,Y-.5*s]],'#FFE7A3')+face([[X-w,Y-.5*s],[X,Y],[X,Y+s],[X-w,Y+.5*s]],'#FFC94D')+face([[X,Y],[X+w,Y-.5*s],[X+w,Y+.5*s],[X,Y+s]],'#F2A93B');});
+   el.querySelector('#iso').innerHTML=svg(260,230,p||`<text x="130" y="120" text-anchor="middle" fill="${INK}">칸을 눌러 쌓아 보세요</text>`);
+   const tot=g.flat().reduce((a,b)=>a+b,0),fr=[0,1,2].map(j=>Math.max(...g.map(r=>r[j]))),sd=g.map(r=>Math.max(...r));
+   el.querySelector('#rd').innerHTML=`<div class="bigf">쌓기나무 ${tot}개</div><div>앞에서 보면 ${fr.reduce((a,b)=>a+b,0)}칸 (${fr.join(', ')}층) · 옆에서 보면 ${sd.reduce((a,b)=>a+b,0)}칸 (${sd.join(', ')}층)</div>${u.id!=='m6u9'?`<div class="muted">직육면체로 채우려면 3 × 3 × ${Math.max(...g.flat())} = ${9*Math.max(...g.flat())}개가 필요해요.</div>`:''}`;};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [i,j]=b.dataset.c.split(',').map(Number);g[i][j]=(g[i][j]+1)%5;draw();});draw();},
+ circle(u,el){let r=5;const adv=u.grade>=6;
+  el.innerHTML=`<p class="muted">막대를 움직여 반지름을 바꾸어 보세요.</p><input type="range" id="rr" min="1" max="10" value="5" style="width:100%"><div class="sim-stage"><div id="cc"></div><div class="sim-read" id="rd"></div></div>`;
+  const draw=()=>{const R0=r*10;el.querySelector('#cc').innerHTML=svg(220,220,`<circle cx="110" cy="110" r="${R0}" fill="#C9F2DD" stroke="${INK}" stroke-width="3"/><line x1="${110-R0}" y1="110" x2="${110+R0}" y2="110" stroke="#4DA8FF" stroke-width="3" stroke-dasharray="6 4"/><line x1="110" y1="110" x2="${110+R0}" y2="110" stroke="#FF5C5C" stroke-width="4"/><circle cx="110" cy="110" r="4" fill="${INK}"/>`);
+   el.querySelector('#rd').innerHTML=`<div><span style="color:#E2453A">●</span> 반지름 <b>${r}cm</b></div><div><span style="color:#4DA8FF">●</span> 지름 <b>${2*r}cm</b> (반지름 × 2)</div>${adv?`<div>원주 = ${2*r} × 3.14 = <b>${pi(2*r)}cm</b></div><div>넓이 = ${r} × ${r} × 3.14 = <b>${pi(r*r)}cm²</b></div>`:''}`;};
+  el.querySelector('#rr').oninput=e=>{r=+e.target.value;draw();};draw();},
+ bar(u,el){const L=pick([['사과','배','귤','포도'],['봄','여름','가을','겨울'],['축구','줄넘기','수영','야구'],['강아지','고양이','토끼','햄스터']]);const v=L.map(()=>R(1,6));
+  el.innerHTML=`<p class="muted">＋, － 버튼으로 조사한 사람 수를 바꾸면 그래프가 바로 바뀌어요.</p><div class="base-ctl">${L.map((n,i)=>`<div><b>${n}</b><button type="button" class="btn small" data-a="${i}">+</button><button type="button" class="btn small" data-s="${i}">−</button></div>`).join('')}</div><div id="gr" class="q-fig"></div><div class="sim-read" id="rd"></div>`;
+  const draw=()=>{const mx=Math.max(...v),step=mx>10?2:1;el.querySelector('#gr').innerHTML=barGraphSVG(L,v.map(x=>x||0.0001),'명',step,'좋아하는 것 조사');const tot=v.reduce((a,b)=>a+b,0);const hi=L[v.indexOf(mx)];
+   el.querySelector('#rd').innerHTML=tableHTML(['항목',...L,'합계'],[['사람 수',...v,tot]])+`<div>가장 많은 것: <b>${hi}</b>${v.filter(x=>x===mx).length>1?' (같은 수가 또 있어요)':''}</div>`;};
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),s=e.target.closest('[data-s]');if(a&&v[+a.dataset.a]<15)v[+a.dataset.a]++;if(s&&v[+s.dataset.s]>0)v[+s.dataset.s]--;if(a||s)draw();});draw();},
+ hangul(u,el){const C19='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.split(''),V21='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'.split(''),T28=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'.split('')];
+  const cs='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split(''),vs='ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'.split(''),ts=u.id==='k1u2'?['','ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅇ']:[''];let c='ㄱ',v='ㅏ',t='',word='';
+  el.innerHTML=`<p class="muted">자음과 모음을 골라 글자를 만들고, 소리를 들어 보세요.</p><div class="hg"><div><b>첫소리(자음)</b><div class="keys" id="kc">${cs.map(x=>`<button type="button" data-c="${x}">${x}</button>`).join('')}</div></div><div><b>가운뎃소리(모음)</b><div class="keys" id="kv">${vs.map(x=>`<button type="button" data-v="${x}">${x}</button>`).join('')}</div></div>${ts.length>1?`<div><b>받침</b><div class="keys" id="kt">${ts.map(x=>`<button type="button" data-t="${x}">${x||'없음'}</button>`).join('')}</div></div>`:''}</div><div class="sim-stage"><div class="syl" id="sy"></div><div class="sim-read"><div id="parts"></div><div class="row"><button type="button" class="btn small primary" id="say">🔈 소리 듣기</button><button type="button" class="btn small" id="add">낱말에 넣기 ➕</button></div><div>만든 낱말: <b id="wd" class="bigf"></b> <button type="button" class="btn small" id="wsay">🔈</button> <button type="button" class="btn small" id="wclr">지우기</button></div></div></div>`;
+  const syl=()=>String.fromCharCode(0xAC00+(C19.indexOf(c)*21+V21.indexOf(v))*28+T28.indexOf(t));
+  const draw=()=>{el.querySelector('#sy').textContent=syl();el.querySelector('#parts').innerHTML=`${c} + ${v}${t?' + '+t:''} = <b>${syl()}</b>`;el.querySelector('#wd').textContent=word||'-';el.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===c));el.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)c=b.dataset.c;else if(b.dataset.v)v=b.dataset.v;else if('t' in b.dataset)t=b.dataset.t;else return;draw();TTS.speak(syl(),'ko-KR');});
+  el.querySelector('#say').onclick=e=>{e.stopPropagation();TTS.speak(syl(),'ko-KR');};el.querySelector('#add').onclick=e=>{e.stopPropagation();if(word.length<6)word+=syl();draw();};
+  el.querySelector('#wsay').onclick=e=>{e.stopPropagation();if(word)TTS.speak(word,'ko-KR');};el.querySelector('#wclr').onclick=e=>{e.stopPropagation();word='';draw();};draw();},
+ order(u,el){const getSet=()=>{if(u.id==='k2u6'){const [t,s]=pick(PROC);return [t,s];}const st=pick(S5),f=filler();return [st.t,st.s.map(f)];};let title,steps,cards,got;
+  const newRound=()=>{[title,steps]=getSet();cards=shuffle(steps.map((s,i)=>({s,i})));got=0;draw();};
+  const draw=()=>{el.innerHTML=`<p class="muted">‘${title}’의 차례에 맞게 카드를 하나씩 눌러 보세요.</p><ol class="ord-done">${steps.slice(0,got).map(s=>`<li>${s}</li>`).join('')}</ol><div class="ord-cards">${cards.filter(c=>c.i>=got).map(c=>`<button type="button" class="choice" data-i="${c.i}">${c.s}</button>`).join('')}</div>${got===steps.length?`${okBox('차례를 모두 맞혔어요!')}<div class="row"><button type="button" class="btn sub" id="nx">다른 문제 ▶</button></div>`:''}`;
+   const nx=el.querySelector('#nx');if(nx)nx.onclick=newRound;};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;if(+b.dataset.i===got){got++;draw();if(got===steps.length)celebrate();}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);toast('앗, 그보다 먼저 일어난 일이 있어요!');}});newRound();}
+};
+
+/* ---------- 영어 게임: 짝 맞추기 ---------- */
+function panelGame(u,p){
+  const ws=sample(u.words.filter((w,i,a)=>a.findIndex(x=>x[2]===w[2])===i),6);let open=[],done=0,moves=0,lock=false;
+  const cards=shuffle(ws.flatMap((w,i)=>[{i,t:'p',v:w[2]},{i,t:'w',v:w[0]}]));
+  p.innerHTML=`<div class="sim"><h2>🎮 그림·단어 짝 맞추기</h2><p class="muted">카드 두 장을 뒤집어 그림과 영어 단어가 짝이면 성공! 맞히면 원어민 발음이 나와요.</p><div class="mem" id="mem">${cards.map((c,k)=>`<button type="button" class="mcard" data-k="${k}"><span class="back">${SUBJ.eng.face}</span><span class="front ${c.t==='w'?'en':''}">${esc(c.v)}</span></button>`).join('')}</div><div class="sim-read" id="rd"></div></div>`;
+  const rd=p.querySelector('#rd'),info=()=>{rd.innerHTML=`뒤집은 횟수 ${moves}번 · 찾은 짝 ${done} / ${ws.length}`;};info();
+  p.querySelector('#mem').addEventListener('click',e=>{const b=e.target.closest('.mcard');if(!b||lock||b.classList.contains('up'))return;b.classList.add('up');open.push(b);
+    if(open.length===2){moves++;lock=true;const [a,c]=open.map(x=>cards[+x.dataset.k]);
+      if(a.i===c.i){const w=ws[a.i];TTS.speak(w[0]);setTimeout(()=>{open.forEach(x=>x.classList.add('got'));open=[];lock=false;done++;info();if(done===ws.length){rd.innerHTML+=`<br>${okBox(`모두 찾았어요! ${moves}번 만에 성공!`)}<div class="row"><button type="button" class="btn sub" id="again">한 번 더 ▶</button></div>`;p.querySelector('#again').onclick=()=>panelGame(u,p);celebrate(ws.map(w=>w[2]));}},500);}
+      else setTimeout(()=>{open.forEach(x=>x.classList.remove('up'));open=[];lock=false;info();},900);}});
+}
+
+/* ---------- 영상 ---------- */
+const ytId=s=>{s=String(s||'').trim();const m=s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:null;};
+function panelVideo(u,p){
+  const list=((typeof CONFIG!=='undefined'&&CONFIG.videos&&CONFIG.videos[u.id])||[]).map(v=>typeof v==='string'?{url:v}:v).map(v=>({...v,id:ytId(v.url)})).filter(v=>v.id);
+  const q=`초등 ${u.grade}학년 ${SUBJ[u.subj].name} ${u.title}`;
+  p.innerHTML=`<div class="sim"><h2>📺 영상으로 배우기</h2>${list.length?list.map(v=>`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1" title="${esc(v.title||u.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${v.title?`<p><b>${esc(v.title)}</b></p>`:''}`).join(''):`<div class="fb no"><div class="face">🎬</div><div><b>아직 선생님이 고른 영상이 없어요.</b><p>어른과 함께 유튜브에서 찾아볼 수 있어요.</p></div></div>`}
+   <div class="row"><a class="btn small" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 유튜브에서 ‘${esc(u.title)}’ 찾아보기</a></div>
+   <p class="muted" style="font-size:13px">영상은 인터넷이 연결되어 있어야 볼 수 있고, 유튜브 화면에 광고나 다른 영상 추천이 나올 수 있어요. 영상은 보호자나 선생님과 함께 보세요.<br>선생님께: config.js의 videos에 이 단원 번호 <b>${u.id}</b>와 영상 주소를 넣으면 여기에서 바로 재생돼요.</p></div>`;
+}
 
 </script>
 <script>
