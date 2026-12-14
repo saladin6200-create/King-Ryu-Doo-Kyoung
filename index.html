@@ -379,7 +379,22 @@ h3{font-size:20px}
 .dbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .dgain{font-family:var(--f-display);font-size:22px;margin:6px 0}
-@media (max-width:520px){.ditem{flex-wrap:wrap}.dbtn{width:100%;justify-content:flex-start}}
+@media (max-width:520px){
+  .daily{padding:12px 12px}.daily h2{font-size:20px}.dstat{font-size:15px;padding:0 8px}
+  .dlist{gap:6px;margin:8px 0}
+  .ditem{padding:6px 8px;gap:8px}.ditem .face{font-size:24px}
+  .ditem .dtx b{font-size:15px;line-height:1.3}
+  .ditem .dtx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .dbtn{flex-direction:column;flex-wrap:nowrap;gap:4px}.dbtn .btn.small{font-size:13px;padding:1px 8px}
+  .dfoot{font-size:13px}
+}
+/* 휴대폰: 처음 화면을 짧게 → 학년 버튼이 빨리 보이게 */
+@media (max-width:560px){
+  .hero{padding:12px 16px}.hero h1{font-size:26px}
+  .hero p:not(.school){display:none}.hero .mascots{display:none}
+  .grades{grid-template-columns:repeat(3,1fr);gap:10px}
+  .grade-card{padding:10px 4px 8px}.grade-card .big{font-size:30px;line-height:1.2}.grade-card .lbl{font-size:20px}.grade-card .sm{font-size:12px}
+}
 .school{margin:0;font-family:var(--f-display);font-size:18px;display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:0 12px}
 .linkish{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:15px;padding:4px}
 
@@ -3829,9 +3844,9 @@ function viewHome(){
    <section class="hero sticker"><div>${typeof roomName==='function'&&roomName()?`<p class="school">🏫 ${esc(roomName())}</p>`:''}<h1>똑똑 공부방</h1><p>학년을 고르고, 과목을 고르고, 단원을 골라 공부해요.<br>개념 익히기 → 연습 문제 → 시험 보기 → 시험지 인쇄까지 한 곳에서!</p></div>
      <div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div></section>
    ${typeof dailyCardHTML==='function'?dailyCardHTML():''}
-   ${typeof viewPG==='function'?`<a class="adv-banner pg-banner sticker" href="#pg" style="text-decoration:none;color:inherit"><span class="em">🧩</span><div><b>똑똑 놀이터</b><small>칠교놀이 · 스도쿠 · 네모 그림 · 미로 · 하노이 탑 · 불 끄기 · 규칙 찾기</small></div><span class="go">GO ▶</span></a>`:''}
    <h2>몇 학년이에요?</h2>
    <div class="grades">${[1,2,3,4,5,6].map(g=>{const c=['🌱','🌷','🌳','🚀','🔭','🎓'][g-1];const n=DB[g].kor.length+DB[g].math.length+DB[g].eng.length;return `<a class="grade-card g${g}" href="#g${g}" style="text-decoration:none;color:inherit"><div class="big">${c}</div><div class="lbl">${g}학년</div><div class="sm">${n}개 단원</div></a>`;}).join('')}</div>
+   ${typeof viewPG==='function'?`<a class="adv-banner pg-banner sticker" href="#pg" style="text-decoration:none;color:inherit"><span class="em">🧩</span><div><b>똑똑 놀이터</b><small>칠교놀이 · 스도쿠 · 네모 그림 · 미로 · 하노이 탑 · 불 끄기 · 규칙 찾기</small></div><span class="go">GO ▶</span></a>`:''}
    <div class="tools">
      <a class="tool sticker" href="#note" style="text-decoration:none;color:inherit"><span class="em">📒</span><div><b>오답 노트</b><span>틀린 문제 ${note}개 다시 풀기</span></div></a>
      <a class="tool sticker" href="#stickers" style="text-decoration:none;color:inherit"><span class="em">🏅</span><div><b>스티커 도감</b><span>모험 지도에서 모은 스티커 보기</span></div></a>
