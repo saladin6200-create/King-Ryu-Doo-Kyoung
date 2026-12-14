@@ -383,6 +383,8 @@ h3{font-size:20px}
 .school{margin:0;font-family:var(--f-display);font-size:18px;display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:0 12px}
 .linkish{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:15px;padding:4px}
 
+.sch-in{width:100%;max-width:260px;font-size:22px;text-align:center;font-family:var(--f-display)}
+
 </style>
 </head>
 <body>
@@ -3746,7 +3748,7 @@ function viewHome(){
   setTop([['처음 화면']]);
   const note=Note.list().length;
   $app().innerHTML=`<div class="stack">
-   <section class="hero sticker"><div>${typeof schoolName==='function'&&schoolName()?`<p class="school">🏫 ${esc(schoolName())}</p>`:''}<h1>똑똑 공부방</h1><p>학년을 고르고, 과목을 고르고, 단원을 골라 공부해요.<br>개념 익히기 → 연습 문제 → 시험 보기 → 시험지 인쇄까지 한 곳에서!</p></div>
+   <section class="hero sticker"><div>${typeof roomName==='function'&&roomName()?`<p class="school">🏫 ${esc(roomName())}</p>`:''}<h1>똑똑 공부방</h1><p>학년을 고르고, 과목을 고르고, 단원을 골라 공부해요.<br>개념 익히기 → 연습 문제 → 시험 보기 → 시험지 인쇄까지 한 곳에서!</p></div>
      <div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div></section>
    ${typeof dailyCardHTML==='function'?dailyCardHTML():''}
    <h2>몇 학년이에요?</h2>
@@ -3965,7 +3967,8 @@ const sessionStorageSet=k=>{try{sessionStorage.setItem('ddok_'+k,'1');}catch(e){
 const Student={
   parse(v){v=String(v||'').trim();if(!/^[1-6][1-9]\d\d$/.test(v)||+v.slice(2)<1)return null;return {sid:v,grade:+v[0],cls:+v[1],num:+v.slice(2)};},
   get(){return this.parse(Store.get('sid',''));},
-  label(p){return p?`${p.grade}학년 ${p.cls}반 ${p.num}번`:'';},
+  school(){const a=typeof Auth!=='undefined'&&Auth.on()&&Auth.get();return (a&&a.school)||'';},
+  label(p){const sc=this.school();return p?`${sc?sc+' ':''}${p.grade}학년 ${p.cls}반 ${p.num}번`:'';},
   set(v){Store.set('sid',v||'');updateWho();}
 };
 const Sync={
@@ -4014,7 +4017,7 @@ function sendResult(u,cards,right,score,sec){
   if(!p)return `<p class="send-st">📮 학번을 입력하지 않아서 선생님께 점수가 전송되지 않았어요.</p>`;
   const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
   const wrong=cards.map((c,i)=>check(c.q,c.resp())?null:`${i+1}번: ${strip(c.q.q).slice(0,40)}`).filter(Boolean).join('\n');
-  Sync.push({t:Date.now(),sid:p.sid,grade:p.grade,cls:p.cls,num:p.num,subj:SUBJ[u.subj].name,ugrade:u.grade,unit:u.mix?u.title:`${u.sem} ${u.no||''}. ${u.title}`,type:u.daily?'오늘의 공부':u.mix?'학기 종합':'단원 평가',n:cards.length,right,score,sec,wrong});
+  Sync.push({t:Date.now(),school:Student.school(),sid:p.sid,grade:p.grade,cls:p.cls,num:p.num,subj:SUBJ[u.subj].name,ugrade:u.grade,unit:u.mix?u.title:`${u.sem} ${u.no||''}. ${u.title}`,type:u.daily?'오늘의 공부':u.mix?'학기 종합':'단원 평가',n:cards.length,right,score,sec,wrong});
   return `<p class="send-st">📮 ${Student.label(p)} 점수를 선생님께 보냈어요.</p>`;
 }
 
@@ -4275,19 +4278,19 @@ const Auth={
   gate(){if(!this.wanted()||this.mode==='legacy'||this.approved())return false;viewGate();return true;},
   async api(q){const u=CONFIG.sheetUrl+'?'+new URLSearchParams(Object.assign({t:Date.now()},q));const r=await fetch(u,{cache:'no-store'});const tx=await r.text();try{return JSON.parse(tx);}catch(e){return {legacy:true};}},
   start(){if(!this.wanted())return;
-    this.api({action:'ping'}).then(r=>{this.netFail=false;if(r&&typeof r.school==='string')Store.set('school',r.school);const m=r&&r.ok?'approval':'legacy';const ch=m!==this.mode;this.mode=m;Store.set('authMode',m);
-      if(m==='approval'){this.loadPlan();const a=this.get();if(a&&a.key)this.check(true).then(st=>{const b=this.get();if(b&&b.st==='승인'&&!b.teacher&&st!=null)Cloud.onLogin(b.sid);});}
+    this.api({action:'ping'}).then(r=>{this.netFail=false;if(r&&typeof r.room==='string')Store.set('room',r.room);const m=r&&r.ok?'approval':'legacy';const ch=m!==this.mode;this.mode=m;Store.set('authMode',m);
+      if(m==='approval'){this.loadPlan();const a=this.get();if(a&&a.key)this.check(true).then(st=>{const b=this.get();if(b&&b.st==='승인'&&!b.teacher&&st!=null)Cloud.onLogin(b.school+'/'+b.sid);});}
       if(ch)route();if(m==='legacy'&&ch&&CONFIG.askOnStart&&!Student.get())openLogin(()=>{if(curHash==='home')viewHome();});}).catch(()=>{this.netFail=true;if(!this.approved()&&this.mode!=='legacy')route();});},
   loadPlan(){this.api({action:'plan'}).then(r=>{if(r&&Array.isArray(r.rows))Store.set('plan',r.rows);}).catch(()=>{});},
   async check(quiet){const a=this.get();if(!a)return null;let r;
-    if(a.teacher){try{r=await this.api({action:'teacher',key:a.key});}catch(e){return null;}if(r&&!r.legacy&&r.status!=='선생님'){this.set(null);route();}return r&&r.status;}try{r=await this.api({action:'status',sid:a.sid,key:a.key});}catch(e){if(!quiet)toast('인터넷 연결을 확인해 주세요');return null;}
+    if(a.teacher){try{r=await this.api({action:'teacher',key:a.key});}catch(e){return null;}if(r&&!r.legacy&&r.status!=='선생님'){this.set(null);route();}return r&&r.status;}try{r=await this.api({action:'status',school:a.school||'',sid:a.sid,key:a.key});}catch(e){if(!quiet)toast('인터넷 연결을 확인해 주세요');return null;}
     if(!r||r.legacy)return null;const st=r.status;const was=a.st;a.st=st;this.set(a);
     if(st==='승인'){Student.set(a.sid);}else if(['없음','비번','거절'].includes(st)){Cloud.wipe();if(st!=='거절')this.set(null);Student.set('');}
     if(was!==st)route();return st;},
-  async login(sid,pin,isNew){const key=pinKey(sid,pin);let r;try{r=await this.api({action:isNew?'register':'status',sid,key});}catch(e){return '네트워크';}
+  async login(school,sid,pin,isNew){const key=pinKey(school+'/'+sid,pin);Store.set('lastSchool',school);let r;try{r=await this.api({action:isNew?'register':'status',school,sid,key});}catch(e){return '네트워크';}
     if(!r||r.legacy){this.mode='legacy';Store.set('authMode','legacy');Student.set(sid);route();return '예전';}
-    const st=r.status;if(st==='승인'||st==='대기'||st==='거절')this.set({sid,key,st});
-    if(st==='승인'){Student.set(sid);Cloud.onLogin(sid);updateWho();toast(Student.label(Student.parse(sid))+' 반가워요!');go('home');}else if(st==='대기'||st==='거절')route();
+    const st=r.status;if(st==='승인'||st==='대기'||st==='거절')this.set({school,sid,key,st});
+    if(st==='승인'){Student.set(sid);Cloud.onLogin(school+'/'+sid);updateWho();toast(Student.label(Student.parse(sid))+' 반가워요!');go('home');}else if(st==='대기'||st==='거절')route();
     return st;},
   async teacher(pw){const key=pinKey('teacher',pw);let r;try{r=await this.api({action:'teacher',key});}catch(e){return '네트워크';}if(!r||r.legacy)return '예전';
     if(r.status==='선생님'){Cloud.claim('T');this.set({sid:'T',key,st:'승인',teacher:true});Student.set('');updateWho();toast('선생님, 어서 오세요!');go('home');}return r.status;},
@@ -4308,22 +4311,27 @@ function viewGate(){
      <div class="row" style="justify-content:center">${a.st==='대기'?'<button type="button" class="btn primary" id="gChk">승인됐는지 확인하기</button>':''}<button type="button" class="btn" id="gOther">다른 학번으로 로그인</button></div><p id="gMsg" class="sid-msg"></p></section></div>`;
     const chk=app.querySelector('#gChk');if(chk)chk.onclick=async()=>{chk.disabled=true;const st=await Auth.check(false);chk.disabled=false;if(st==='대기')app.querySelector('#gMsg').textContent='아직 승인 전이에요. 조금 뒤에 다시 눌러 보세요.';};
     app.querySelector('#gOther').onclick=()=>{Auth.set(null);viewGate();};return;}
-  app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div>${schoolName()?`<p class="school">🏫 ${esc(schoolName())}</p>`:''}<h1>똑똑 공부방에 어서 와요!</h1>
+  app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div>${roomName()?`<p class="school">🏫 ${esc(roomName())}</p>`:''}<h1>똑똑 공부방에 어서 와요!</h1>
+   <label>학교 이름 <span class="muted">(예: 햇살초 → 햇살초등학교로 맞춰져요)</span><input class="ans-in sch-in" id="gSch" list="gSchList" autocomplete="off" maxlength="20" placeholder="햇살초" value="${esc(Store.get('lastSchool','')||'')}"><datalist id="gSchList"></datalist></label>
    <label>학번 4자리 <span class="muted">(예: 3학년 2반 15번 → 3215)</span><input class="ans-in sid-in" id="gSid" inputmode="numeric" maxlength="4" autocomplete="username" placeholder="3215"></label>
    <label>비밀번호 4자리 <span class="muted">(숫자, 처음 왔다면 새로 정해요)</span><input class="ans-in sid-in" id="gPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••"></label>
    <p id="gMsg" class="sid-msg">&nbsp;</p>
    <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="gIn">로그인</button><button type="button" class="btn sub" id="gNew">처음 왔어요 (승인 신청)</button></div>
    <button type="button" class="linkish" id="gT">🧑‍🏫 선생님으로 들어가기</button>
    <p class="muted" style="font-size:13px;margin:0">이름은 보내지 않아요. 비밀번호를 잊었다면 선생님께 말씀드려 다시 신청해요.</p></section></div>`;
-  const sid=app.querySelector('#gSid'),pin=app.querySelector('#gPin'),msg=app.querySelector('#gMsg');
-  [sid,pin].forEach(x=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(0,4);const p=Student.parse(sid.value);msg.innerHTML=p?'✅ '+Student.label(p):sid.value.length===4?'❌ 학번을 다시 확인해요 (학년 1~6, 반 1~9, 번호 01~99)':'&nbsp;';});
-  const go2=async isNew=>{const p=Student.parse(sid.value);if(!p){msg.textContent='❌ 학번 4자리를 바르게 써요.';sid.focus();return;}if(!/^\d{4}$/.test(pin.value)){msg.textContent='❌ 비밀번호 숫자 4자리를 써요.';pin.focus();return;}
-    msg.textContent='확인하는 중… ⏳';app.querySelectorAll('button').forEach(b=>b.disabled=true);const st=await Auth.login(p.sid,pin.value,isNew);app.querySelectorAll('button').forEach(b=>b.disabled=false);
-    const M={'없음':'아직 신청하지 않은 학번이에요. ‘처음 왔어요’를 눌러 승인 신청을 해요.','비번':'비밀번호가 달라요. 다시 확인해 주세요.','다른비번':'이미 신청된 학번이에요. 비밀번호가 기억나지 않으면 선생님께 말씀드려요.','네트워크':'인터넷 연결을 확인해 주세요.','형식':'학번이나 비밀번호 형식이 맞지 않아요.'};if(M[st])msg.textContent='❌ '+M[st];};
+  const sch=app.querySelector('#gSch'),sid=app.querySelector('#gSid'),pin=app.querySelector('#gPin'),msg=app.querySelector('#gMsg');
+  Auth.api({action:'schools'}).then(r=>{const dl=app.querySelector('#gSchList');if(dl&&r&&Array.isArray(r.schools))dl.innerHTML=r.schools.map(s=>`<option value="${esc(s)}">`).join('');}).catch(()=>{});
+  const show=()=>{const s=normSchool(sch.value),p=Student.parse(sid.value);msg.innerHTML=sid.value.length===4&&!p?'❌ 학번을 다시 확인해요 (학년 1~6, 반 1~9, 번호 01~99)':(s||p)?'✅ '+[s,p?`${p.grade}학년 ${p.cls}반 ${p.num}번`:''].filter(Boolean).join(' '):'&nbsp;';};
+  sch.oninput=show;[sid,pin].forEach(x=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(0,4);show();});show();
+  const go2=async isNew=>{const s=normSchool(sch.value),p=Student.parse(sid.value);if(!s){msg.textContent='❌ 학교 이름을 써요. (예: 햇살초)';sch.focus();return;}if(!p){msg.textContent='❌ 학번 4자리를 바르게 써요.';sid.focus();return;}if(!/^\d{4}$/.test(pin.value)){msg.textContent='❌ 비밀번호 숫자 4자리를 써요.';pin.focus();return;}
+    msg.textContent='확인하는 중… ⏳';app.querySelectorAll('button').forEach(b=>b.disabled=true);const st=await Auth.login(s,p.sid,pin.value,isNew);app.querySelectorAll('button').forEach(b=>b.disabled=false);
+    const M={'없음':'이 학교·학번으로 신청한 기록이 없어요. 학교 이름을 확인하거나 ‘처음 왔어요’를 눌러 승인 신청을 해요.','비번':'비밀번호가 달라요. 다시 확인해 주세요.','다른비번':'이미 신청된 학번이에요. 비밀번호가 기억나지 않으면 선생님께 말씀드려요.','네트워크':'인터넷 연결을 확인해 주세요.','형식':'학교 이름, 학번, 비밀번호를 다시 확인해 주세요.'};if(M[st])msg.textContent='❌ '+M[st];};
   app.querySelector('#gT').onclick=()=>viewTeacherGate();
   app.querySelector('#gIn').onclick=()=>go2(false);app.querySelector('#gNew').onclick=()=>go2(true);pin.onkeydown=e=>{if(e.key==='Enter')go2(false);};
-  setTimeout(()=>sid.focus(),50);
+  setTimeout(()=>(sch.value?sid:sch).focus(),50);
 }
+/* 학교 이름 맞추기: "햇살초", "햇살 초", "햇살초교", "햇살초등학교" → "햇살초등학교" */
+function normSchool(s){let t=String(s||'').replace(/[^가-힣A-Za-z0-9]/g,'');t=t.replace(/(초등학교|초교|초)$/,'');return t.length>=1&&t.length<=15?t+'초등학교':'';}
 
 /* ---------- 오늘의 공부 ---------- */
 const pad2=n=>String(n).padStart(2,'0');
@@ -4423,10 +4431,10 @@ const Cloud={
     Object.entries(c.adv||{}).forEach(([id,v])=>{if(v>(Store.get('adv_'+id,0)||0))Store.set('adv_'+id,v);});
     const nt=uni(c.note,Store.get('note',null),300).sort((a,b)=>(b.time||0)-(a.time||0));Store.set('note',nt.slice(0,300));},
   push(final){if(!this.on())return;clearTimeout(this.tm);this.tm=null;const a=Auth.get();
-    const body=JSON.stringify({action:'save',sid:a.sid,key:a.key,data:JSON.stringify(this.collect())});Store.set('cloudDirty',true);
+    const body=JSON.stringify({action:'save',school:a.school,sid:a.sid,key:a.key,data:JSON.stringify(this.collect())});Store.set('cloudDirty',true);
     try{fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:!!final&&body.length<60000}).then(()=>{Store.set('cloudDirty',false);},()=>{});}catch(e){}},
   dirty(){if(this.applying||!this.on())return;Store.set('cloudDirty',true);clearTimeout(this.tm);this.tm=setTimeout(()=>this.push(),4000);},
-  async pull(){if(!this.on())return;const a=Auth.get();this.pulledAt=Date.now();let r;try{r=await Auth.api({action:'load',sid:a.sid,key:a.key});}catch(e){return;}
+  async pull(){if(!this.on())return;const a=Auth.get();this.pulledAt=Date.now();let r;try{r=await Auth.api({action:'load',school:a.school,sid:a.sid,key:a.key});}catch(e){return;}
     if(!r||r.legacy||r.status!=='승인')return;if(r.data){this.applying=true;try{this.apply(JSON.parse(r.data));}catch(e){console.warn('기록 불러오기 실패',e);}finally{this.applying=false;}}
     this.push();if(curHash==='home'||curHash==='stickers'||/^adv-/.test(curHash))route();},
   onLogin(sid){this.claim(sid);this.pull();},
@@ -4437,9 +4445,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('pagehide',()=>{if(Cloud.tm)Cloud.push(true);});
 window.addEventListener('online',()=>{if(Store.get('cloudDirty',false))Cloud.push();});
 
-function schoolName(){return (Store.get('school','')||'')||(typeof CONFIG!=='undefined'&&CONFIG.school)||'';}
+function roomName(){return (Store.get('room','')||'')||(typeof CONFIG!=='undefined'&&CONFIG.room)||'';}
 function viewTeacherGate(){const app=$app();
-  app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="big">🧑‍🏫</div>${schoolName()?`<p class="school">🏫 ${esc(schoolName())}</p>`:''}<h1>선생님으로 들어가기</h1>
+  app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="big">🧑‍🏫</div>${roomName()?`<p class="school">🏫 ${esc(roomName())}</p>`:''}<h1>선생님으로 들어가기</h1>
    <label>선생님 비밀번호 <span class="muted">(구글 시트 ‘설정’ 탭 B1 칸에 적은 비밀번호)</span><input class="ans-in sid-in" id="tPw" type="password" autocomplete="current-password" style="letter-spacing:2px;font-size:22px"></label>
    <p id="tMsg" class="sid-msg">&nbsp;</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="tIn">들어가기</button><button type="button" class="btn" id="tBack">학생 로그인으로</button></div>
    <p class="muted" style="font-size:13px;margin:0">선생님 모드에서는 승인 없이 들어가고, 오늘의 공부 학년을 바꿔 볼 수 있어요. 푼 시험 점수는 시트에 보내지 않아요.</p></section></div>`;
