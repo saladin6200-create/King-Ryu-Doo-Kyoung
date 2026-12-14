@@ -362,6 +362,24 @@ h3{font-size:20px}
 .mcard.got{background:#DFF7E9;opacity:.75}
 .vid{position:relative;width:100%;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;margin:8px 0}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.snd-help{border:2.5px dashed var(--ink);border-radius:12px;padding:8px 12px;background:#FFFBEA;font-size:15px}.snd-help summary{font-family:var(--f-display);font-size:17px;cursor:pointer}.snd-help ol{margin:4px 0;padding-left:20px}.snd-help p{margin:6px 0}
+
+/* ===== 로그인 화면 · 오늘의 공부 ===== */
+.gate{padding:24px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;background:linear-gradient(160deg,#FFF3C4,#E3F1FF)}
+.gate .mascots{display:flex;gap:10px;justify-content:center}.gate .big{font-size:64px;line-height:1}
+.gate label{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f-display);font-size:18px}
+.gate label .muted{font-family:var(--f-body);font-size:13px}
+.daily{padding:16px 18px;background:linear-gradient(135deg,#E3F1FF,#FFF3C4)}.daily.clear{background:linear-gradient(135deg,#DFF7E9,#FFF3C4)}
+.daily h2 small{font-family:var(--f-body);font-size:14px;color:var(--muted)}
+.dstat{font-family:var(--f-display);font-size:18px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:0 12px;white-space:nowrap}
+.dlist{display:grid;gap:8px;margin:10px 0}
+.ditem{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px}
+.ditem .face{font-size:30px}.ditem .dtx{flex:1;min-width:0}.ditem .dtx b{display:block;word-break:keep-all}.ditem .dtx small{color:var(--muted);font-size:13px}
+.ditem.done{background:#EFFFF6}.ditem .dsc{font-family:var(--f-display);white-space:nowrap}
+.dbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.dgain{font-family:var(--f-display);font-size:22px;margin:6px 0}
+@media (max-width:520px){.ditem{flex-wrap:wrap}.dbtn{width:100%;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -382,6 +400,9 @@ h3{font-size:20px}
 const CONFIG = {
   sheetUrl: 'https://script.google.com/macros/s/AKfycbzV-juafpNezlv-RY68lvXx7aUHGmrGsQ2zuLgX3Ez8Bta9T-nlZO67tnvAZk36vrb5/exec',
   askOnStart: true,
+  /* requireApproval : true면 학번+비밀번호로 승인 신청을 하고, 선생님이 시트 '학생 명단'에서 '승인'으로 바꿔야 들어올 수 있어요.
+     (시트의 Apps Script 코드를 새 버전으로 바꾸기 전까지는 예전처럼 학번만 입력해요.) */
+  requireApproval: true,
   /* 단원별 유튜브 영상: 단원 번호(예: 'm3u6')와 영상 주소를 넣으세요. 여러 개도 돼요.
      예) 'm3u6': [{ url: 'https://youtu.be/영상아이디', title: '분수란 무엇일까?' }],
      단원 번호는 앱 주소창의 #u-m3u6-learn 에서 'm3u6' 부분이에요. */
@@ -518,21 +539,44 @@ const Store={mem:{},get(k,d){try{const v=localStorage.getItem('ddok_'+k);if(v)re
   set(k,v){this.mem[k]=JSON.stringify(v);try{localStorage.setItem('ddok_'+k,this.mem[k]);}catch(e){}}};
 
 /* ---------- 발음(음성 합성) ---------- */
-const TTS={voices:[],rate:Store.get('rate',0.85),voiceName:Store.get('voice',''),
-  init(){if(!('speechSynthesis' in window))return;const load=()=>{this.voices=speechSynthesis.getVoices();};load();speechSynthesis.onvoiceschanged=load;},
-  enVoices(){return this.voices.filter(v=>/^en[-_](US|GB|AU|CA)/i.test(v.lang));},
+const TTS={voices:[],rate:Store.get('rate',0.85),voiceName:Store.get('voice',''),unlocked:false,warned:false,bad:{},keep:null,
+  ok(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';},
+  init(){if(!this.ok())return;const load=()=>{const v=speechSynthesis.getVoices();if(v&&v.length)this.voices=v;};load();
+    try{speechSynthesis.addEventListener('voiceschanged',load);}catch(e){speechSynthesis.onvoiceschanged=load;}
+    setTimeout(load,500);setTimeout(load,2000);
+    /* 휴대폰은 손으로 한 번 누르기 전에는 소리를 막아요 → 첫 터치 때 소리를 깨워 둡니다 */
+    const wake=()=>{if(this.unlocked)return;this.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';speechSynthesis.speak(u);speechSynthesis.resume();}catch(e){}load();};
+    ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,wake,{once:false,passive:true,capture:true}));},
+  enVoices(){return this.voices.filter(v=>/^en[-_](US|GB|AU|CA|IE|NZ|IN)/i.test(v.lang)||/^en$/i.test(v.lang));},
   best(lang){
-    if(lang.startsWith('ko'))return this.voices.find(v=>/^ko/i.test(v.lang));
-    const en=this.enVoices();if(this.voiceName){const f=en.find(v=>v.name===this.voiceName);if(f)return f;}
+    if(!this.voices.length&&this.ok())this.voices=speechSynthesis.getVoices()||[];
+    if(lang.startsWith('ko'))return this.voices.find(v=>/^ko/i.test(v.lang)&&!this.bad[v.name]);
+    const en=this.enVoices().filter(v=>!this.bad[v.name]);if(this.voiceName){const f=en.find(v=>v.name===this.voiceName);if(f)return f;}
     const pref=[/Google US English/i,/Natural/i,/Aria|Jenny|Guy|Ana/i,/Samantha|Alex/i,/Zira|David/i,/en-US/i];
-    for(const p of pref){const f=en.find(v=>p.test(v.name)&&/US/i.test(v.lang))||en.find(v=>p.test(v.name));if(f)return f;}
-    return en[0];},
+    const local=en.filter(v=>v.localService!==false);
+    for(const list of [local,en])for(const p of pref){const f=list.find(v=>p.test(v.name)&&/US/i.test(v.lang))||list.find(v=>p.test(v.name));if(f)return f;}
+    return local[0]||en[0];},
+  /* 긴 글은 문장 단위로 나누어 읽어요 (크롬은 긴 글을 읽다 멈추는 일이 있어요) */
+  chunks(text){const s=String(text).replace(/\s+/g,' ').trim();if(s.length<=160)return [s];const out=[];let cur='';(s.match(/[^.!?。…\n]+[.!?。…”"']*\s*/g)||[s]).forEach(x=>{if((cur+x).length>160&&cur){out.push(cur);cur='';}cur+=x;});if(cur)out.push(cur);return out.flatMap(c=>c.length>220?c.match(/.{1,200}(\s|$)/g)||[c]:[c]);},
   speak(text,lang='en-US',slow=false){
-    if(!('speechSynthesis' in window)){toast('이 기기에서는 소리 듣기를 지원하지 않아요');return;}
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=this.best(lang);if(v)u.voice=v;
-    u.rate=lang.startsWith('ko')?0.95:(slow?0.55:this.rate);u.pitch=1.05;speechSynthesis.speak(u);}
-};
-TTS.init();
+    if(!this.ok()){toast('이 화면에서는 소리 듣기를 쓸 수 없어요. 크롬이나 Safari로 열어 주세요.');return;}
+    if(!String(text||'').trim())return;
+    if(lang.startsWith('en')&&this.voices.length&&!this.enVoices().length&&!this.warned){this.warned=true;toast('이 휴대폰에 영어 음성이 없어요. 처음 화면 → 영어 발음 설정에서 설치 방법을 확인해요.');}
+    try{speechSynthesis.cancel();}catch(e){}
+    const parts=this.chunks(text),rate=lang.startsWith('ko')?0.95:(slow?0.55:this.rate);
+    const run=++this.run_||(this.run_=1);
+    const say=(i,useVoice)=>{if(i>=parts.length||run!==this.run_)return;
+      const u=new SpeechSynthesisUtterance(parts[i]);u.lang=lang;let v=useVoice?this.best(lang):null;if(v){try{u.voice=v;}catch(e){v=null;}}u.rate=rate;u.pitch=1.05;u.volume=1;
+      let started=false,ended=false;u.onstart=()=>{started=true;};u.onend=()=>{ended=true;say(i+1,useVoice);};
+      u.onerror=e=>{ended=true;const er=e&&e.error;if(er==='interrupted'||er==='canceled')return;if(er==='not-allowed'){toast('화면을 한 번 누른 뒤 🔊 버튼을 다시 눌러 주세요.');return;}if(v&&!started){this.bad[v.name]=1;say(i,false);}};
+      speechSynthesis.speak(u);
+      /* 목소리가 조용히 실패하는 기기: 1.5초 안에 시작하지 않으면 기본 목소리로 다시 */
+      if(v)setTimeout(()=>{if(run===this.run_&&!started&&!ended&&!speechSynthesis.speaking&&!speechSynthesis.pending){this.bad[v.name]=1;say(i,false);}},1500);};
+    setTimeout(()=>{try{speechSynthesis.resume();}catch(e){}say(0,true);},60); /* cancel 직후 바로 읽으면 소리가 씹히는 기기가 있어요 */
+  },
+  device(){const ua=navigator.userAgent;return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document)?'ios':/Android/i.test(ua)?(/SamsungBrowser/i.test(ua)?'samsung':'android'):'pc';},
+  inApp(){return /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|everytimeApp|DaumApps/i.test(navigator.userAgent);}
+};TTS.init();
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
 
 </script>
@@ -3701,6 +3745,7 @@ function viewHome(){
   $app().innerHTML=`<div class="stack">
    <section class="hero sticker"><div><h1>똑똑 공부방</h1><p>학년을 고르고, 과목을 고르고, 단원을 골라 공부해요.<br>개념 익히기 → 연습 문제 → 시험 보기 → 시험지 인쇄까지 한 곳에서!</p></div>
      <div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div></section>
+   ${typeof dailyCardHTML==='function'?dailyCardHTML():''}
    <h2>몇 학년이에요?</h2>
    <div class="grades">${[1,2,3,4,5,6].map(g=>{const c=['🌱','🌷','🌳','🚀','🔭','🎓'][g-1];const n=DB[g].kor.length+DB[g].math.length+DB[g].eng.length;return `<a class="grade-card g${g}" href="#g${g}" style="text-decoration:none;color:inherit"><div class="big">${c}</div><div class="lbl">${g}학년</div><div class="sm">${n}개 단원</div></a>`;}).join('')}</div>
    <div class="tools">
@@ -3712,6 +3757,7 @@ function viewHome(){
    <p class="muted" style="font-size:13px;margin:0">2022 개정 교육과정의 학년군 성취기준을 바탕으로 단원을 구성했어요. 영어는 교육과정상 3학년부터 시작하며, 1·2학년 영어는 놀이처럼 익히는 맛보기 단원이에요. 학습 기록은 이 기기의 브라우저에만 저장돼요.</p>
   </div>`;
   document.getElementById('openSet').onclick=openSettings;
+  if(typeof bindDaily==='function')bindDaily();
   const ow=document.getElementById('openWho');if(ow)ow.onclick=()=>openLogin(()=>{if(curHash==='home')viewHome();});
 }
 /* 학년 → 과목 */
@@ -3787,7 +3833,7 @@ function panelTest(u,p){
   const start=()=>runTest(u,p,+p.querySelector('#tn').value,p.querySelector('#tk').value);
   p.querySelector('#tgo').onclick=()=>{if(sheetOn()&&!Student.get())openLogin(start,'학번을 입력하면 시험 점수가 선생님께 전송돼요.');else start();};
 }
-function runTest(u,p,n,kind){
+function runTest(u,p,n,kind,onFinish){
   const qs=genQs(u,n,kind);qs.forEach(q=>q.subj=u.subj);const t0=Date.now();
   p.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h2>📝 ${u.title}</h2><span class="timer" id="tm">⏱️ 0:00</span></div>
    <div class="dots" id="dots">${qs.map((q,i)=>`<a href="#" data-j="${i}">${i+1}</a>`).join('')}</div><div class="test-list" id="tl"></div>
@@ -3811,9 +3857,10 @@ function runTest(u,p,n,kind){
     const prev=best(u.id);if(prev==null||score>prev)Store.set('best_'+u.id,score);
     const medal=score>=90?'🏆':score>=70?'🥇':score>=50?'🥈':'🌱';const msg=score>=90?'정말 훌륭해요!':score>=70?'잘했어요! 조금만 더!':score>=50?'좋아요, 틀린 문제를 다시 봐요.':'개념을 한 번 더 익히고 다시 도전해요!';
     const sent=sendResult(u,cards,right,score,sec);
-    const res=h(`<div class="result sticker"><div class="medal">${medal}</div><div class="pt">${score}점</div>${stars(score)}<p>${cards.length}문제 중 ${right}문제 정답 · 걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초<br>${msg}</p>${sent}
+    const extra=onFinish?onFinish({score,right,n:cards.length,sec,wrong:cards.filter(c=>!check(c.q,c.resp())).map(c=>c.q)})||'':'';
+    const res=h(`<div class="result sticker"><div class="medal">${medal}</div><div class="pt">${score}점</div>${stars(score)}<p>${cards.length}문제 중 ${right}문제 정답 · 걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초<br>${msg}</p>${extra}${sent}
       <div class="row" style="justify-content:center"><button type="button" class="btn" id="again">다시 시험 보기</button>${!u.noLearn?`<a class="btn" href="#u-${u.id}-${u.subj==='eng'?'words':'learn'}" style="text-decoration:none;color:inherit">개념 다시 보기</a>`:''}</div></div>`);
-    p.querySelector('.sticky-bot').remove();p.querySelector('#tconf').innerHTML='';p.querySelector('.stack').prepend(res);res.querySelector('#again').onclick=()=>panelTest(u,p);
+    p.querySelector('.sticky-bot').remove();p.querySelector('#tconf').innerHTML='';p.querySelector('.stack').prepend(res);res.querySelector('#again').onclick=()=>onFinish?runTest(u,p,n,kind,onFinish):panelTest(u,p);
     window.scrollTo({top:0,behavior:'smooth'});
   }
 }
@@ -3935,6 +3982,7 @@ function updateWho(){
   b.hidden=!sheetOn();const p=Student.get();b.textContent=p?'👤 '+p.sid:'👤 학번';b.setAttribute('aria-label',p?Student.label(p)+' (학번 바꾸기)':'학번 입력하기');
 }
 function openLogin(onDone,why){
+  if(typeof Auth!=='undefined'&&Auth.on()){Auth.account(onDone);return;}
   const cur=Student.get();
   const m=h(`<div class="modal-bg"><div class="modal sticker" role="dialog" aria-label="학번 입력"><h2>👤 학번을 입력해요</h2>
    ${why?`<p style="margin:0">${why}</p>`:''}
@@ -3961,17 +4009,27 @@ function sendResult(u,cards,right,score,sec){
   if(!p)return `<p class="send-st">📮 학번을 입력하지 않아서 선생님께 점수가 전송되지 않았어요.</p>`;
   const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
   const wrong=cards.map((c,i)=>check(c.q,c.resp())?null:`${i+1}번: ${strip(c.q.q).slice(0,40)}`).filter(Boolean).join('\n');
-  Sync.push({t:Date.now(),sid:p.sid,grade:p.grade,cls:p.cls,num:p.num,subj:SUBJ[u.subj].name,ugrade:u.grade,unit:u.mix?u.title:`${u.sem} ${u.no||''}. ${u.title}`,type:u.mix?'학기 종합':'단원 평가',n:cards.length,right,score,sec,wrong});
+  Sync.push({t:Date.now(),sid:p.sid,grade:p.grade,cls:p.cls,num:p.num,subj:SUBJ[u.subj].name,ugrade:u.grade,unit:u.mix?u.title:`${u.sem} ${u.no||''}. ${u.title}`,type:u.daily?'오늘의 공부':u.mix?'학기 종합':'단원 평가',n:cards.length,right,score,sec,wrong});
   return `<p class="send-st">📮 ${Student.label(p)} 점수를 선생님께 보냈어요.</p>`;
 }
 
 /* ---------- 설정 ---------- */
+function soundHelpHTML(vs){
+  const d=TTS.device(),ok=TTS.ok();
+  const st=!ok?'❌ 이 화면에서는 소리 기능을 쓸 수 없어요.':TTS.inApp()?'⚠️ 카카오톡 같은 앱 안에서 열려 있어요.':vs.length?`✅ 영어 목소리 ${vs.length}개를 찾았어요.`:TTS.voices.length?'⚠️ 이 기기에 영어 목소리가 없어요.':'⏳ 목소리 목록을 불러오는 중이에요. 잠시 뒤 다시 열어 보세요.';
+  const tips={ios:['옆면의 <b>무음 스위치</b>를 꺼 주세요. 무음 모드에서는 소리가 나지 않아요.','음량 버튼으로 소리를 키워 주세요. 블루투스 이어폰이 연결되어 있는지도 확인해요.','그래도 안 나면 <b>설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 영어</b>에서 목소리를 내려받아요.','홈 화면 아이콘을 지우고 Safari에서 다시 ‘홈 화면에 추가’를 해 보세요.'],
+    android:['<b>설정 → 일반(또는 시스템) → 언어 → 텍스트 음성 변환(TTS)</b>에서 엔진을 <b>Google 음성 인식 및 합성</b>으로 바꿔요.','같은 화면의 ⚙️에서 <b>음성 데이터 설치 → English (United States)</b>를 내려받아요.','미디어 음량(동영상·음악 소리)을 키워 주세요.','바꾼 뒤 앱을 완전히 닫았다가 다시 열어요.'],
+    samsung:['삼성 인터넷으로 설치했다면 <b>크롬</b>에서 다시 설치하면 더 잘 될 수 있어요.','<b>설정 → 일반 → 글자 읽어주기(텍스트 음성 변환)</b>에서 엔진을 <b>Google</b>로 바꾸고 영어 음성 데이터를 내려받아요.','미디어 음량을 키워 주세요.'],
+    pc:['윈도우: 설정 → 시간 및 언어 → 음성에서 영어 음성을 추가해요.','크롬이나 엣지에서 열면 가장 잘 돼요.']}[d];
+  return `<details class="snd-help"${vs.length&&ok&&!TTS.inApp()?'':' open'}><summary>🔧 소리가 안 나요</summary><p><b>${st}</b></p>${TTS.inApp()?'<p>오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 크롬이나 Safari로 열어 주세요.</p>':''}<ol>${tips.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+}
 function openSettings(){
   const vs=TTS.enVoices();
   const m=h(`<div class="modal-bg"><div class="modal sticker" role="dialog" aria-label="영어 발음 설정"><h2>🔊 영어 발음 설정</h2>
    <label>목소리 ${vs.length?'':'<span class="muted">(영어 음성을 찾지 못했어요. 기기 설정에서 영어 음성을 설치하면 더 좋아요.)</span>'}<select id="vsel"><option value="">자동 (미국 영어 추천 음성)</option>${vs.map(v=>`<option ${v.name===TTS.voiceName?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
    <label>빠르기 <input type="range" id="vrate" min="0.5" max="1.2" step="0.05" value="${TTS.rate}"></label>
-   <div class="row"><button type="button" class="btn small" id="vtest">들어 보기</button><button type="button" class="btn small primary" id="vclose">닫기</button></div></div></div>`);
+   <div class="row"><button type="button" class="btn small" id="vtest">들어 보기</button><button type="button" class="btn small primary" id="vclose">닫기</button></div>
+   ${soundHelpHTML(vs)}</div></div>`);
   document.body.appendChild(m);
   m.querySelector('#vsel').onchange=e=>{TTS.voiceName=e.target.value;Store.set('voice',TTS.voiceName);};
   m.querySelector('#vrate').oninput=e=>{TTS.rate=+e.target.value;Store.set('rate',TTS.rate);};
@@ -3985,6 +4043,7 @@ function go(h){curHash=h;try{history.pushState(null,'','#'+h);}catch(e){}route()
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();go(a.getAttribute('href').slice(1));});
 window.addEventListener('popstate',()=>{curHash=decodeURIComponent(location.hash.slice(1))||'home';route();});
 function route(){
+  if(typeof Auth!=='undefined'&&Auth.gate())return;
   const hs=curHash||'home';let m;
   if(hs==='home')viewHome();
   else if(hs==='note')viewNote();
@@ -3994,6 +4053,8 @@ function route(){
   else if((m=hs.match(/^adv-(\d)-(kor|math|eng)$/)))viewAdv(+m[1],m[2]);
   else if((m=hs.match(/^play-([A-Za-z0-9]+)$/)))viewPlay(m[1]);
   else if(hs==='stickers')viewStickers();
+  else if((m=hs.match(/^daily-(kor|math|eng)$/)))viewDaily(m[1]);
+  else if(hs==='retry')viewRetry();
   else viewHome();
 }
 window.addEventListener('DOMContentLoaded',()=>{
@@ -4003,8 +4064,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('noteBtn').onclick=()=>go('note');
   document.getElementById('whoBtn').onclick=()=>openLogin(()=>{if(curHash==='home')viewHome();});
   updateWho();
+  if(typeof Auth!=='undefined')Auth.start();
   route();
-  if(sheetOn()){Sync.flush();if(CONFIG.askOnStart&&!Student.get()&&!sessionStorageGet('asked')){sessionStorageSet('asked');openLogin(()=>{if(curHash==='home')viewHome();});}}
+  if(sheetOn()){Sync.flush();if(!(typeof Auth!=='undefined'&&Auth.wanted()&&Auth.mode!=='legacy')&&CONFIG.askOnStart&&!Student.get()&&!sessionStorageGet('asked')){sessionStorageSet('asked');openLogin(()=>{if(curHash==='home')viewHome();});}}
 });
 
 </script>
@@ -4186,6 +4248,141 @@ function panelVideo(u,p){
   p.innerHTML=`<div class="sim"><h2>📺 영상으로 배우기</h2>${list.length?list.map(v=>`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1" title="${esc(v.title||u.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${v.title?`<p><b>${esc(v.title)}</b></p>`:''}`).join(''):`<div class="fb no"><div class="face">🎬</div><div><b>아직 선생님이 고른 영상이 없어요.</b><p>어른과 함께 유튜브에서 찾아볼 수 있어요.</p></div></div>`}
    <div class="row"><a class="btn small" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 유튜브에서 ‘${esc(u.title)}’ 찾아보기</a></div>
    <p class="muted" style="font-size:13px">영상은 인터넷이 연결되어 있어야 볼 수 있고, 유튜브 화면에 광고나 다른 영상 추천이 나올 수 있어요. 영상은 보호자나 선생님과 함께 보세요.<br>선생님께: config.js의 videos에 이 단원 번호 <b>${u.id}</b>와 영상 주소를 넣으면 여기에서 바로 재생돼요.</p></div>`;
+}
+
+</script>
+<script>
+/* ===== 로그인 승인 · 오늘의 공부 · 별 모으기 · 틀린 문제 다시 풀기 ===== */
+'use strict';
+/* ---------- 비밀번호 확인값 (비밀번호 자체는 시트에 보내지 않아요) ---------- */
+function pinKey(sid,pin){const s=`ddok|${sid}|${pin}|공부방`;let a=0x811c9dc5,b=0x01000193;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^(c+i),2246822519)>>>0;}return a.toString(36)+b.toString(36).padStart(7,'0');}
+
+/* ---------- 로그인 승인 ---------- */
+const Auth={
+  mode:Store.get('authMode',null), // 'approval'(시트에 승인 기능 있음) | 'legacy'(예전 시트) | null(아직 모름)
+  netFail:false,
+  wanted(){return sheetOn()&&CONFIG.requireApproval!==false;},
+  on(){return this.wanted()&&this.mode==='approval';},
+  get(){return Store.get('auth',null);},
+  set(a){Store.set('auth',a);},
+  approved(){const a=this.get();return !!(a&&a.st==='승인');},
+  gate(){if(!this.wanted()||this.mode==='legacy'||this.approved())return false;viewGate();return true;},
+  async api(q){const u=CONFIG.sheetUrl+'?'+new URLSearchParams(Object.assign({t:Date.now()},q));const r=await fetch(u,{cache:'no-store'});const tx=await r.text();try{return JSON.parse(tx);}catch(e){return {legacy:true};}},
+  start(){if(!this.wanted())return;
+    this.api({action:'ping'}).then(r=>{this.netFail=false;const m=r&&r.ok?'approval':'legacy';const ch=m!==this.mode;this.mode=m;Store.set('authMode',m);
+      if(m==='approval'){this.loadPlan();const a=this.get();if(a&&a.key)this.check(true);}
+      if(ch)route();if(m==='legacy'&&ch&&CONFIG.askOnStart&&!Student.get())openLogin(()=>{if(curHash==='home')viewHome();});}).catch(()=>{this.netFail=true;if(!this.approved()&&this.mode!=='legacy')route();});},
+  loadPlan(){this.api({action:'plan'}).then(r=>{if(r&&Array.isArray(r.rows))Store.set('plan',r.rows);}).catch(()=>{});},
+  async check(quiet){const a=this.get();if(!a)return null;let r;try{r=await this.api({action:'status',sid:a.sid,key:a.key});}catch(e){if(!quiet)toast('인터넷 연결을 확인해 주세요');return null;}
+    if(!r||r.legacy)return null;const st=r.status;const was=a.st;a.st=st;this.set(a);
+    if(st==='승인'){Student.set(a.sid);}else if(['없음','비번','거절'].includes(st)){if(st!=='거절')this.set(null);Student.set('');}
+    if(was!==st)route();return st;},
+  async login(sid,pin,isNew){const key=pinKey(sid,pin);let r;try{r=await this.api({action:isNew?'register':'status',sid,key});}catch(e){return '네트워크';}
+    if(!r||r.legacy){this.mode='legacy';Store.set('authMode','legacy');Student.set(sid);route();return '예전';}
+    const st=r.status;if(st==='승인'||st==='대기'||st==='거절')this.set({sid,key,st});
+    if(st==='승인'){Student.set(sid);updateWho();toast(Student.label(Student.parse(sid))+' 반가워요!');go('home');}else if(st==='대기'||st==='거절')route();
+    return st;},
+  logout(){this.set(null);Student.set('');updateWho();go('home');},
+  account(onDone){const a=this.get(),p=Student.get();
+    const m=h(`<div class="modal-bg"><div class="modal sticker" role="dialog" aria-label="내 정보"><h2>👤 내 정보</h2><p style="margin:0"><b>${p?Student.label(p):'로그인하지 않았어요'}</b>${a?` · ${a.st==='승인'?'✅ 승인됨':a.st}`:''}</p>
+     <div class="row"><button type="button" class="btn small" id="aOut">로그아웃</button><button type="button" class="btn small primary" id="aClose">닫기</button></div><p class="muted" style="margin:0;font-size:13px">다른 친구와 같은 기기를 쓴다면 공부가 끝난 뒤 로그아웃해요.</p></div></div>`);
+    document.body.appendChild(m);const close=()=>{m.remove();onDone&&onDone(Student.get());};
+    m.querySelector('#aOut').onclick=()=>{m.remove();this.logout();};m.querySelector('#aClose').onclick=close;m.onclick=e=>{if(e.target===m)close();};}
+};
+function viewGate(){
+  document.body.className='';document.getElementById('crumb').innerHTML='로그인';updateWho();
+  const a=Auth.get();const app=$app();
+  if(Auth.mode==null){app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div><h1>똑똑 공부방</h1>${Auth.netFail?'<p>선생님 시트에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="gRe">다시 시도</button></div>':'<p>선생님 시트와 연결하는 중이에요… ⏳</p>'}</section></div>`;
+    const re=app.querySelector('#gRe');if(re)re.onclick=()=>{Auth.netFail=false;viewGate();Auth.start();};return;}
+  if(a&&(a.st==='대기'||a.st==='거절')){const p=Student.parse(a.sid);
+    app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="big">${a.st==='대기'?'⏳':'🙅'}</div><h1>${a.st==='대기'?'선생님 승인을 기다리고 있어요':'승인되지 않았어요'}</h1><p><b>${Student.label(p)}</b>${a.st==='대기'?'<br>선생님이 승인하시면 바로 들어갈 수 있어요.':'<br>학번이 맞는지 선생님께 여쭈어 보세요.'}</p>
+     <div class="row" style="justify-content:center">${a.st==='대기'?'<button type="button" class="btn primary" id="gChk">승인됐는지 확인하기</button>':''}<button type="button" class="btn" id="gOther">다른 학번으로 로그인</button></div><p id="gMsg" class="sid-msg"></p></section></div>`;
+    const chk=app.querySelector('#gChk');if(chk)chk.onclick=async()=>{chk.disabled=true;const st=await Auth.check(false);chk.disabled=false;if(st==='대기')app.querySelector('#gMsg').textContent='아직 승인 전이에요. 조금 뒤에 다시 눌러 보세요.';};
+    app.querySelector('#gOther').onclick=()=>{Auth.set(null);viewGate();};return;}
+  app.innerHTML=`<div class="stack"><section class="gate sticker"><div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div><h1>똑똑 공부방에 어서 와요!</h1>
+   <label>학번 4자리 <span class="muted">(예: 3학년 2반 15번 → 3215)</span><input class="ans-in sid-in" id="gSid" inputmode="numeric" maxlength="4" autocomplete="username" placeholder="3215"></label>
+   <label>비밀번호 4자리 <span class="muted">(숫자, 처음 왔다면 새로 정해요)</span><input class="ans-in sid-in" id="gPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••"></label>
+   <p id="gMsg" class="sid-msg">&nbsp;</p>
+   <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="gIn">로그인</button><button type="button" class="btn sub" id="gNew">처음 왔어요 (승인 신청)</button></div>
+   <p class="muted" style="font-size:13px;margin:0">이름은 보내지 않아요. 비밀번호를 잊었다면 선생님께 말씀드려 다시 신청해요.</p></section></div>`;
+  const sid=app.querySelector('#gSid'),pin=app.querySelector('#gPin'),msg=app.querySelector('#gMsg');
+  [sid,pin].forEach(x=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(0,4);const p=Student.parse(sid.value);msg.innerHTML=p?'✅ '+Student.label(p):sid.value.length===4?'❌ 학번을 다시 확인해요 (학년 1~6, 반 1~9, 번호 01~99)':'&nbsp;';});
+  const go2=async isNew=>{const p=Student.parse(sid.value);if(!p){msg.textContent='❌ 학번 4자리를 바르게 써요.';sid.focus();return;}if(!/^\d{4}$/.test(pin.value)){msg.textContent='❌ 비밀번호 숫자 4자리를 써요.';pin.focus();return;}
+    msg.textContent='확인하는 중… ⏳';app.querySelectorAll('button').forEach(b=>b.disabled=true);const st=await Auth.login(p.sid,pin.value,isNew);app.querySelectorAll('button').forEach(b=>b.disabled=false);
+    const M={'없음':'아직 신청하지 않은 학번이에요. ‘처음 왔어요’를 눌러 승인 신청을 해요.','비번':'비밀번호가 달라요. 다시 확인해 주세요.','다른비번':'이미 신청된 학번이에요. 비밀번호가 기억나지 않으면 선생님께 말씀드려요.','네트워크':'인터넷 연결을 확인해 주세요.','형식':'학번이나 비밀번호 형식이 맞지 않아요.'};if(M[st])msg.textContent='❌ '+M[st];};
+  app.querySelector('#gIn').onclick=()=>go2(false);app.querySelector('#gNew').onclick=()=>go2(true);pin.onkeydown=e=>{if(e.key==='Enter')go2(false);};
+  setTimeout(()=>sid.focus(),50);
+}
+
+/* ---------- 오늘의 공부 ---------- */
+const pad2=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const who=()=>{const p=Student.get();return p?p.sid:'me';};
+function myGrade(){const p=Student.get();return p?p.grade:Store.get('mygrade',null);}
+const seedOf=s=>parseInt(keyHash(s),36);
+/* 날짜로 학기와 진도 위치 짐작: 1학기 3월 2일~7월 20일, 2학기 8월 18일~12월 31일, 1~2월은 한 해 복습 */
+function semPos(d=new Date()){const y=d.getFullYear(),m=d.getMonth()+1,cl=x=>Math.max(0,Math.min(1,x));
+  if(m>=3&&m<=7)return {si:0,f:cl((d-new Date(y,2,2))/(new Date(y,6,20)-new Date(y,2,2)))};
+  if(m>=8)return {si:1,f:cl((d-new Date(y,7,18))/(new Date(y,11,31)-new Date(y,7,18)))};
+  return {si:1,f:1,review:true};}
+function curUnit(g,s){const sems=semesters(g,s),pos=semPos();
+  const pl=(Store.get('plan',[])||[]).find(r=>r.grade===g);
+  if(pl&&pl[s]){const si=pl.sem?pl.sem-1:pos.si;const u=DB[g][s].find(x=>x.sem===sems[si]&&x.no===pl[s]);if(u)return {u,src:'선생님 진도'};}
+  const list=DB[g][s].filter(x=>x.sem===sems[Math.min(pos.si,sems.length-1)]);return {u:list[Math.min(list.length-1,Math.floor(pos.f*list.length))],src:pos.review?'복습':'진도',review:pos.review};}
+function pickToday(g){const t={},why={};const today=dayKey();
+  ['kor','math','eng'].forEach(s=>{const all=DB[g][s];const c=curUnit(g,s);const ci=all.indexOf(c.u);const rnd=seedOf(today+s+who());
+    const weakest=pool=>{if(!pool.length)return null;const sc=u=>best(u.id)==null?-1:best(u.id);const low=pool.filter(u=>sc(u)<80);const L=low.length?low:pool;return L[rnd%L.length];};
+    if(c.review){const u=weakest(all)||c.u;t[s]=u.id;why[s]='한 해 복습';return;}
+    if((best(c.u.id)||0)<80||rnd%2===0){t[s]=c.u.id;why[s]=c.src;return;}
+    const r=weakest(all.slice(0,ci));if(r){t[s]=r.id;why[s]='복습';}else{t[s]=c.u.id;why[s]=c.src;}});
+  return {g,t,why,done:{},bonus:false};}
+function today(){const g=myGrade();if(!g)return null;const k='day_'+who()+'_'+dayKey();let d=Store.get(k,null);if(!d||d.g!==g){d=pickToday(g);Store.set(k,d);}return d;}
+const saveToday=d=>Store.set('day_'+who()+'_'+dayKey(),d);
+const starCount=()=>Store.get('stars_'+who(),null)||0;
+const streak=()=>{const s=Store.get('streak_'+who(),null);if(!s)return 0;const y=new Date();y.setDate(y.getDate()-1);return s.last===dayKey()||s.last===dayKey(y)?s.n:0;};
+const retryList=()=>Store.get('retry_'+who(),null)||[];
+const subjDone=d=>['kor','math','eng'].filter(s=>d.done[s]!=null).length;
+
+function dailyCardHTML(){
+  const g=myGrade();
+  if(!g)return `<section class="daily sticker"><h2>📅 오늘의 공부</h2><p>몇 학년인지 고르면 오늘 할 공부를 골라 줄게요.</p><div class="row">${[1,2,3,4,5,6].map(x=>`<button type="button" class="btn small" data-mg="${x}">${x}학년</button>`).join('')}</div></section>`;
+  const d=today(),n=subjDone(d),rl=retryList().length,now=new Date();
+  return `<section class="daily sticker${n===3?' clear':''}"><div class="row" style="justify-content:space-between"><h2>📅 오늘의 공부 <small>${now.getMonth()+1}월 ${now.getDate()}일 · ${g}학년</small></h2><span class="dstat">⭐ ${starCount()} ${streak()?`· 🔥 ${streak()}일 연속`:''}</span></div>
+   <div class="dlist">${['kor','math','eng'].map(s=>{const u=getUnit(d.t[s]);const sc=d.done[s];return `<div class="ditem ${sc!=null?'done':''}"><span class="face">${SUBJ[s].face}</span><div class="dtx"><b>${SUBJ[s].name} · ${u.title}</b><small>${u.grade}학년 ${u.sem} ${u.no}단원 · ${d.why[s]}</small></div>${sc!=null?`<span class="dsc">✅ ${sc}점</span>`:`<div class="dbtn"><a class="btn small" href="#u-${u.id}-${s==='eng'?'words':'learn'}" style="text-decoration:none;color:inherit">📖 공부</a><a class="btn small primary" href="#daily-${s}" style="text-decoration:none;color:inherit">📝 시험</a></div>`}</div>`;}).join('')}</div>
+   <div class="dfoot">${n===3?'<b>🎉 오늘의 공부 완료! 정말 잘했어요!</b>':`<span>오늘의 시험 ${n} / 3 완료 · 개념을 공부하고 시험(10문제)을 보면 완료돼요.</span>`}${rl?` <a class="btn small sub" href="#retry" style="text-decoration:none;color:inherit">🔁 틀린 문제 다시 풀기 (${rl})</a>`:''}</div>
+   ${Student.get()?'':`<p class="muted" style="font-size:13px;margin:6px 0 0">${g}학년으로 골랐어요. <a href="#" id="mgChange">학년 바꾸기</a></p>`}</section>`;
+}
+function bindDaily(){const app=$app();app.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{Store.set('mygrade',+b.dataset.mg);viewHome();});const c=app.querySelector('#mgChange');if(c)c.onclick=e=>{e.preventDefault();Store.set('mygrade',null);viewHome();};}
+
+function viewDaily(s){
+  const d=today();if(!d){go('home');return;}const u=getUnit(d.t[s]);if(!u){go('home');return;}const S=SUBJ[s];
+  setTop([['처음','home'],['오늘의 공부','home'],[S.name+' 시험']],s);
+  $app().innerHTML=`<div class="stack"><section class="unit-head sticker"><span class="chip">📅 오늘의 공부 · ${S.name}</span><h1 style="margin-top:6px">${u.title}</h1><p class="goal">🎯 ${u.goal}</p>
+   <p style="margin:6px 0 0"><a href="#u-${u.id}-${s==='eng'?'words':'learn'}">📖 개념 먼저 보기</a> · 10문제 · 맞힌 만큼 별을 받아요</p></section><section class="panel sticker" id="panel"></section></div>`;
+  const du=Object.create(u);du.daily=true;
+  runTest(du,$app().querySelector('#panel'),10,'all',res=>{
+    const D=today();let out='';
+    if(res.wrong.length){const L=retryList();res.wrong.forEach(q=>{const c=clone(q);c.subj=s;c.from=u.title;if(!L.some(x=>qKey(x)===qKey(c)))L.push(c);});Store.set('retry_'+who(),L.slice(-60));}
+    if(D.done[s]==null){D.done[s]=res.score;const st=res.score>=90?3:res.score>=70?2:1;let total=starCount()+st;out+=`<p class="dgain">⭐ 별 ${st}개를 받았어요!</p>`;
+      if(subjDone(D)===3&&!D.bonus){D.bonus=true;total+=3;const k='streak_'+who();const sk=Store.get(k,null);const y=new Date();y.setDate(y.getDate()-1);Store.set(k,{last:dayKey(),n:sk&&sk.last===dayKey(y)?sk.n+1:1});
+        out+=`<div class="fb ok"><div class="face">🎉</div><div><b>오늘의 공부 완료!</b><p>국어, 수학, 영어 시험을 모두 봤어요. 보너스 별 3개! 🔥 ${streak()}일 연속</p></div></div>`;setTimeout(()=>celebrate(['⭐','🌟','🎉','✨']),300);}
+      Store.set('stars_'+who(),total);saveToday(D);}
+    else out+='<p class="muted">오늘의 별은 이미 받았어요. 다시 풀어 보는 건 언제나 좋아요!</p>';
+    if(res.wrong.length)out+=`<p>틀린 문제 ${res.wrong.length}개를 <a href="#retry">🔁 다시 풀기</a>에 담아 두었어요.</p>`;
+    out+=`<div class="row" style="justify-content:center"><a class="btn sub" href="#home" style="text-decoration:none;color:inherit">📅 오늘의 공부로</a></div>`;
+    return out;});
+}
+function viewRetry(){
+  setTop([['처음','home'],['틀린 문제 다시 풀기']]);const L=retryList();
+  if(!L.length){$app().innerHTML=`<div class="stack"><section class="result sticker"><div class="medal">🏅</div><div class="pt">다시 풀 문제가 없어요!</div><p>오늘의 공부에서 틀린 문제가 생기면 여기에 모여요.</p><div class="row" style="justify-content:center"><a class="btn" href="#home" style="text-decoration:none;color:inherit">처음으로</a></div></section></div>`;return;}
+  let i=0,fixed=0;const qs=L.map(clone);
+  $app().innerHTML=`<div class="stack"><section class="unit-head sticker"><h1>🔁 틀린 문제 다시 풀기</h1><p class="goal">한 번에 맞히면 목록에서 빠져요. 남은 문제 <b id="rLeft">${qs.length}</b>개</p></section><div id="rq"></div></div>`;
+  const next=()=>{const box=$app().querySelector('#rq');if(i>=qs.length){box.innerHTML=`<section class="result sticker"><div class="medal">${fixed?'🌟':'💪'}</div><div class="pt">${fixed}문제를 해결했어요!</div><p>${retryList().length?`아직 ${retryList().length}문제가 남았어요. 다음에 또 도전해요!`:'틀린 문제를 모두 해결했어요!'}</p><div class="row" style="justify-content:center"><a class="btn" href="#home" style="text-decoration:none;color:inherit">처음으로</a>${retryList().length?'<button type="button" class="btn sub" id="rAgain">한 번 더</button>':''}</div></section>`;const ag=box.querySelector('#rAgain');if(ag)ag.onclick=viewRetry;if(fixed&&!retryList().length)celebrate();return;}
+    const q=qs[i];const card=QuestionCard(q,{num:i+1,mode:'practice',onDone:(api,ok,tries)=>{if(ok&&tries===1){fixed++;Store.set('retry_'+who(),retryList().filter(x=>qKey(x)!==qKey(q)));$app().querySelector('#rLeft').textContent=retryList().length;}
+      i++;const b=h(`<div class="row"><button type="button" class="btn sub">${i>=qs.length?'결과 보기 🏁':'다음 문제 ▶'}</button></div>`);b.firstChild.onclick=next;card.el.querySelector('.q-act').appendChild(b);}});
+    if(q.from)card.el.querySelector('.q-top')?.insertAdjacentHTML('beforeend',`<span class="muted" style="font-size:13px">${esc(q.from)}</span>`);
+    box.innerHTML='';box.appendChild(card.el);box.scrollIntoView({block:'nearest'});};
+  next();
 }
 
 </script>
