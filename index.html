@@ -385,6 +385,84 @@ h3{font-size:20px}
 
 .sch-in{width:100%;max-width:260px;font-size:22px;text-align:center;font-family:var(--f-display)}
 
+/* ===== 똑똑 놀이터 ===== */
+.pg-banner{background:linear-gradient(135deg,#D7F3FF,#E3D5FF)}
+.pg-head{background:linear-gradient(135deg,#D7F3FF,#E3D5FF)}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pg-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px 10px 14px;text-decoration:none;color:var(--ink);transition:transform .1s}
+.pg-card:active{transform:translate(3px,3px);box-shadow:none}
+.pg-card .em{font-size:46px;line-height:1.1}
+.pg-card b{font-family:var(--f-display);font-weight:400;font-size:20px}
+.pg-card span{font-size:14px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.pg-card small{margin-top:6px;background:#FFF3C4}
+.pg-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pg-lv,.tg-figs,.tg-tools,.nn-tools,.pg-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-acts{margin-top:8px}
+.pg-acts a.btn{text-decoration:none;color:inherit;display:inline-block}
+.pg-help{margin:-6px 0 0;background:#fff;border:2px dashed #C9D7E8;border-radius:14px;padding:10px 14px;font-size:15px;word-break:keep-all}
+.pg-win{margin-top:12px;align-items:center}
+#pgBody{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.hn-info{margin:0;text-align:center;font-size:17px}
+/* 칠교 */
+.tg-chk{display:flex;align-items:center;gap:6px;font-size:15px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:3px 10px}
+.tg-chk input{width:18px;height:18px}
+.tg-box{padding:6px;max-width:560px;width:100%;margin:0 auto}
+.tg-box svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tg-pc{cursor:grab}.tg-pc.lock{cursor:default}
+/* 스도쿠 */
+.sdk{display:grid;grid-template-columns:repeat(var(--n),1fr);width:100%;max-width:460px;margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.sdk .c{aspect-ratio:1;border:0;border-right:1px solid #C9D3E0;border-bottom:1px solid #C9D3E0;background:#fff;font-family:var(--f-display);font-size:clamp(18px,5vw,28px);color:#2F6FD1;padding:0;min-width:0}
+.sdk.n9 .c{font-size:clamp(15px,4.4vw,24px)}
+.sdk .c.tr{border-right:3px solid var(--ink)}.sdk .c.tb{border-bottom:3px solid var(--ink)}
+.sdk .c.giv{color:var(--ink);background:#F2F5FA}
+.sdk .c.hl{background:#EAF4FF}.sdk .c.same{background:#FFF3C4}
+.sdk .c.sel{background:var(--sun)}
+.sdk .c.bad{color:var(--no);background:var(--no-soft)}
+.sdk-pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px;margin:0 auto}
+.sdk-pad .btn{min-width:52px;font-size:22px;padding:6px 10px}
+/* 네모 그림 */
+.nn-wrap{overflow-x:auto;display:flex;justify-content:center}
+.nono{border-collapse:collapse;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff}
+.nono th{font-family:var(--f-display);font-weight:400;font-size:15px;color:var(--ink);padding:2px 4px;line-height:1.15;background:#F7FAFF}
+.nono th.ct{vertical-align:bottom;text-align:center;min-width:28px}
+.nono th.rt{text-align:right;white-space:nowrap;padding-right:6px}
+.nono th.ok{color:#A9B0C2;text-decoration:line-through}
+.nono td.nc{width:clamp(30px,9vw,44px);height:clamp(30px,9vw,44px);border:1px solid #B9C4D6;cursor:pointer;padding:0;position:relative}
+.nn5 td.nc,.nono.n5 td.nc{width:clamp(38px,12vw,52px);height:clamp(38px,12vw,52px)}
+.nono td.v5{border-right:3px solid var(--ink)}.nono td.h5{border-bottom:3px solid var(--ink)}
+.nono td.s1{background:var(--ink)}
+.nono td.s2::after{content:"✖";position:absolute;inset:0;display:grid;place-items:center;color:#A9B0C2;font-size:16px}
+.nono.won td.s1{background:#FF8FA3}.nono.won td.s2::after{content:""}
+/* 미로 */
+.mz-box{padding:8px;max-width:480px;width:100%;margin:0 auto;background:#fff}
+.mz-box svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.mz-pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;align-items:center}
+.mz-pad .btn{font-size:24px;padding:6px 0}
+.mz-cnt{text-align:center;font-family:var(--f-display);font-size:15px}
+/* 하노이 */
+.hn{display:flex;gap:8px;max-width:560px;width:100%;margin:0 auto}
+.peg{flex:1;min-width:0;height:230px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding:0 0 6px;border:3px solid var(--ink);border-radius:14px;background:#fff linear-gradient(var(--ink),var(--ink)) center 18px/7px calc(100% - 18px) no-repeat;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.peg.sel{background-color:#FFF3C4}
+.peg .disc{display:block;height:24px;border:2.5px solid var(--ink);border-radius:10px;font-family:var(--f-display);font-size:13px;line-height:19px;text-align:center;position:relative;transition:transform .15s}
+.peg.sel .disc:last-child{transform:translateY(-22px)}
+/* 불 끄기 */
+.lt{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;width:100%;max-width:400px;margin:0 auto}
+.lb{aspect-ratio:1;border:3px solid var(--ink);border-radius:14px;background:#3A3D5C;font-size:clamp(20px,7vw,34px);box-shadow:3px 3px 0 var(--ink);padding:0;transition:background .15s}
+.lb.on{background:var(--sun);box-shadow:0 0 16px #FFD23F,3px 3px 0 var(--ink)}
+.lb.hint{outline:4px dashed #FF5C5C;outline-offset:2px}
+/* 규칙 찾기 */
+.pt-card{padding:16px;display:flex;flex-direction:column;gap:14px}
+.pt-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display)}
+.pt-seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pt-seq span{min-width:54px;height:54px;padding:0 8px;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-size:26px;background:#fff}
+.pt-seq span.q{background:var(--sun);animation:pulse 1.6s ease-in-out infinite}
+.pt-seq span.q.good{background:var(--ok-soft);animation:none}.pt-seq span.q.miss{background:var(--no-soft);animation:none}
+.pt-ch{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;width:100%;margin:0 auto}
+.pt-ch .btn{font-size:26px;padding:8px}
+.pt-ch .btn.right{background:var(--ok-soft);opacity:1}.pt-ch .btn.wrong{background:var(--no-soft);opacity:1}
+.pt-end{text-align:center;align-items:center}.pt-end .big{font-size:64px;line-height:1}
+.pt-end .pg-acts{justify-content:center}
+
 </style>
 </head>
 <body>
@@ -3751,6 +3829,7 @@ function viewHome(){
    <section class="hero sticker"><div>${typeof roomName==='function'&&roomName()?`<p class="school">🏫 ${esc(roomName())}</p>`:''}<h1>똑똑 공부방</h1><p>학년을 고르고, 과목을 고르고, 단원을 골라 공부해요.<br>개념 익히기 → 연습 문제 → 시험 보기 → 시험지 인쇄까지 한 곳에서!</p></div>
      <div class="mascots" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🦊</span></div></section>
    ${typeof dailyCardHTML==='function'?dailyCardHTML():''}
+   ${typeof viewPG==='function'?`<a class="adv-banner pg-banner sticker" href="#pg" style="text-decoration:none;color:inherit"><span class="em">🧩</span><div><b>똑똑 놀이터</b><small>칠교놀이 · 스도쿠 · 네모 그림 · 미로 · 하노이 탑 · 불 끄기 · 규칙 찾기</small></div><span class="go">GO ▶</span></a>`:''}
    <h2>몇 학년이에요?</h2>
    <div class="grades">${[1,2,3,4,5,6].map(g=>{const c=['🌱','🌷','🌳','🚀','🔭','🎓'][g-1];const n=DB[g].kor.length+DB[g].math.length+DB[g].eng.length;return `<a class="grade-card g${g}" href="#g${g}" style="text-decoration:none;color:inherit"><div class="big">${c}</div><div class="lbl">${g}학년</div><div class="sm">${n}개 단원</div></a>`;}).join('')}</div>
    <div class="tools">
@@ -4063,6 +4142,8 @@ function route(){
   else if(hs==='stickers')viewStickers();
   else if((m=hs.match(/^daily-(kor|math|eng)$/)))viewDaily(m[1]);
   else if(hs==='retry')viewRetry();
+  else if(hs==='pg'&&typeof viewPG==='function')viewPG();
+  else if((m=hs.match(/^pg-(\w+)$/))&&typeof viewPGGame==='function')viewPGGame(m[1]);
   else viewHome();
 }
 window.addEventListener('DOMContentLoaded',()=>{
@@ -4455,6 +4536,356 @@ function viewTeacherGate(){const app=$app();
   const go3=async()=>{if(pw.value.trim().length<4){msg.textContent='❌ 비밀번호를 4자 이상 써요.';pw.focus();return;}msg.textContent='확인하는 중… ⏳';app.querySelectorAll('button').forEach(b=>b.disabled=true);const st=await Auth.teacher(pw.value.trim());app.querySelectorAll('button').forEach(b=>b.disabled=false);
     const M={'비번':'비밀번호가 달라요.','미설정':'구글 시트 ‘설정’ 탭 B1 칸에 선생님 비밀번호(4자 이상)를 먼저 적어 주세요.','네트워크':'인터넷 연결을 확인해 주세요.','예전':'시트의 Apps Script 코드를 새 버전으로 바꾸고 다시 배포해 주세요.','형식':'비밀번호를 다시 확인해 주세요.'};if(M[st])msg.textContent='❌ '+M[st];};
   app.querySelector('#tIn').onclick=go3;pw.onkeydown=e=>{if(e.key==='Enter')go3();};app.querySelector('#tBack').onclick=()=>viewGate();setTimeout(()=>pw.focus(),50);}
+</script>
+<script>
+/* ===== 똑똑 놀이터 : 칠교 · 스도쿠 · 네모 그림 · 미로 · 하노이 탑 · 불 끄기 · 규칙 찾기 =====
+   시트와 연결하지 않아요. 기록은 이 기기에만(pg_*) 저장돼요. */
+'use strict';
+const PG=[
+  {id:'tangram',em:'🔷',name:'칠교놀이',desc:'일곱 조각으로 모양 완성하기'},
+  {id:'sudoku',em:'🔢',name:'스도쿠',desc:'가로·세로·칸에 숫자 하나씩'},
+  {id:'nono',em:'🖼️',name:'네모 그림 퍼즐',desc:'숫자 힌트로 숨은 그림 찾기'},
+  {id:'maze',em:'🌀',name:'미로 탈출',desc:'길을 찾아 치즈까지'},
+  {id:'hanoi',em:'🗼',name:'하노이 탑',desc:'원판을 모두 옮겨 보아요'},
+  {id:'lights',em:'💡',name:'불 끄기',desc:'모든 전구를 꺼 보아요'},
+  {id:'pattern',em:'🔍',name:'규칙 찾기',desc:'다음에 올 것은 무엇일까?'}];
+const PGrec={get:(k,d=null)=>{const v=Store.get('pg_'+k,null);return v==null?d:v;},set:(k,v)=>Store.set('pg_'+k,v)};
+function pgWin(id){PGrec.set(id+'_n',PGrec.get(id+'_n',0)+1);celebrate(['🧩','⭐','🎉','✨','🏆']);}
+let PGkey=null;
+document.addEventListener('keydown',e=>{if(!PGkey||!/^pg-/.test(curHash))return;if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;PGkey(e);});
+
+function viewPG(){
+  PGkey=null;setTop([['처음','home'],['똑똑 놀이터']]);
+  $app().innerHTML=`<div class="stack"><section class="adv-head sticker pg-head"><div class="big">🧩</div><div><h1>똑똑 놀이터</h1><p>머리가 말랑말랑해지는 퍼즐 놀이터예요! 하고 싶은 놀이를 골라 보세요.</p></div></section>
+   <div class="pg-grid">${PG.map(g=>{const c=PGrec.get(g.id+'_n',0);return `<a class="pg-card sticker" href="#pg-${g.id}"><span class="em">${g.em}</span><b>${g.name}</b><span>${g.desc}</span>${c?`<small class="chip">🏆 ${c}번 성공</small>`:''}</a>`;}).join('')}</div></div>`;
+}
+function viewPGGame(id){
+  PGkey=null;
+  const f={tangram:viewTangram,sudoku:viewSudoku,nono:viewNono,maze:viewMaze,hanoi:viewHanoi,lights:viewLights,pattern:viewPattern}[id];
+  if(f)f();else viewPG();
+}
+function pgShell(id,o){
+  const g=PG.find(x=>x.id===id);
+  setTop([['처음','home'],['똑똑 놀이터','pg'],[g.name]]);
+  $app().innerHTML=`<div class="stack pg"><div class="pg-top"><h1>${g.em} ${g.name}</h1>${o.levels?`<div class="pg-lv">${o.levels.map(([k,t])=>`<button type="button" class="btn small ${k===o.lv?'primary':''}" data-lv="${k}">${t}</button>`).join('')}</div>`:''}</div>
+    <p class="pg-help">${o.help}</p><div id="pgBody"></div></div>`;
+  $app().querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>o.onLv(b.dataset.lv));
+  return document.getElementById('pgBody');
+}
+function pgWinHTML(msg,sub,again='한 판 더!'){return `<div class="fb ok pg-win"><div class="face">🏆</div><div><b>${msg}</b>${sub?`<div>${sub}</div>`:''}<div class="pg-acts"><button type="button" class="btn primary small" data-again>${again}</button><a class="btn small" href="#pg">다른 놀이</a></div></div></div>`;}
+
+/* ---------- 칠교놀이 ---------- */
+const TG_SH={L:[[0,0],[2,0],[0,2]],M:[[0,0],[2,0],[1,1]],S:[[0,0],[1,0],[0,1]],Q:[[0,0],[1,0],[1,1],[0,1]],P:[[0,0],[1,0],[2,1],[1,1]]};
+const TG_SET=['L','L','M','S','S','Q','P'];
+const TG_COL=['#FF8FA3','#4DA8FF','#FFD23F','#2FCB82','#B58CFF','#FF9F43','#4FD1C5'];
+const tgC=p=>[p.reduce((s,v)=>s+v[0],0)/p.length,p.reduce((s,v)=>s+v[1],0)/p.length];
+const TGF=(()=>{
+  const mv=(f,dx,dy)=>f.map(([t,p])=>[t,p.map(([x,y])=>[x+dx,y+dy])]);
+  const sc=(f,k)=>f.map(([t,p])=>[t,p.map(([x,y])=>[x*k,y*k])]);
+  const rt=(f,deg,ox,oy)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return f.map(([t,p])=>[t,p.map(([x,y])=>[x*c-y*s+ox,x*s+y*c+oy])]);};
+  const sw=(f,ox,oy)=>f.map(([t,p])=>[t,p.map(([x,y])=>[y+ox,x+oy])]);
+  // 작은 조각 5개로 만든 2×2 정사각형, 지붕 모양 세모
+  const sq=[['Q',[[0,0],[1,0],[1,1],[0,1]]],['M',[[2,0],[2,2],[1,1]]],['S',[[1,0],[2,0],[1,1]]],['P',[[0,1],[1,1],[2,2],[1,2]]],['S',[[0,1],[1,2],[0,2]]]];
+  const roof=[['M',[[1,1],[3,1],[2,0]]],['P',[[0,2],[1,1],[2,1],[1,2]]],['S',[[1,2],[2,1],[2,2]]],['Q',[[2,1],[3,1],[3,2],[2,2]]],['S',[[3,1],[4,2],[3,2]]]];
+  const tail=[['L',[[0,0],[0,2],[2,2]]],['L',[[0,2],[0,4],[2,2]]]];
+  const K=Math.SQRT1_2;
+  return [
+    {name:'집',em:'🏠',p:[...roof,['L',[[1,2],[3,2],[1,4]]],['L',[[3,2],[3,4],[1,4]]]]},
+    {name:'배',em:'⛵',p:[['L',[[2,0],[2,2],[0,2]]],['L',[[2,0],[2,2],[4,2]]],['Q',[[1.5,2],[2.5,2],[2.5,3],[1.5,3]]],['P',[[0,3],[1,3],[2,4],[1,4]]],['M',[[1,3],[3,3],[2,4]]],['S',[[2,4],[3,3],[3,4]]],['S',[[3,3],[4,3],[3,4]]]]},
+    {name:'모래시계',em:'⏳',p:[['L',[[0,0],[2,0],[2,2]]],['L',[[2,0],[4,0],[2,2]]],...mv(roof,0,2)]},
+    {name:'나비',em:'🦋',p:[...tail,...sw(roof,2,0)]},
+    {name:'물고기',em:'🐟',p:[...tail,...rt(sq,-45,2,2)]},
+    {name:'직사각형',em:'▭',p:[['L',[[0,0],[2,0],[0,2]]],['L',[[2,0],[2,2],[0,2]]],...mv(sq,2,0)]},
+    {name:'큰 세모',em:'🔺',p:sc([['L',[[0,4],[4,4],[2,2]]],['L',[[4,4],[8,4],[6,2]]],['Q',[[4,0],[5,1],[4,2],[3,1]]],['M',[[4,2],[6,2],[4,4]]],['P',[[3,1],[3,3],[4,4],[4,2]]],['S',[[2,2],[3,1],[3,3]]],['S',[[4,2],[5,1],[6,2]]]],K)},
+    {name:'정사각형',em:'⬛',p:sc([['L',[[0,0],[4,0],[2,2]]],['L',[[0,0],[2,2],[0,4]]],['M',[[4,2],[4,4],[2,4]]],['S',[[4,0],[4,2],[3,1]]],['S',[[2,2],[3,3],[1,3]]],['Q',[[2,2],[3,1],[4,2],[3,3]]],['P',[[0,4],[1,3],[3,3],[2,4]]]],K)}];
+})();
+const tgW=pc=>{const a=pc.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return pc.loc.map(([x,y])=>{if(pc.flip)x=-x;return [x*c-y*s+pc.x,x*s+y*c+pc.y];});};
+const tgSame=(a,b)=>{if(a.length!==b.length)return false;const ca=tgC(a),cb=tgC(b);return b.every(([x,y])=>a.some(([u,v])=>Math.abs(u-ca[0]-x+cb[0])<.12&&Math.abs(v-ca[1]-y+cb[1])<.12));};
+function viewTangram(){
+  const solved=PGrec.get('tg_done',[]);
+  let fi=PGrec.get('tg_fig',0);if(!(fi>=0&&fi<TGF.length))fi=0;
+  let lines=PGrec.get('tg_lines',true);
+  const body=pgShell('tangram',{help:'조각을 끌어다 까만 그림자 위에 맞춰요. 조각을 <b>톡 누르면 빙글 돌아가고</b>, 평행사변형(기울어진 네모)은 <b>↔ 뒤집기</b>로 뒤집어요. 맞는 자리 가까이 놓으면 착 붙어요!'});
+  body.innerHTML=`<div class="tg-figs">${TGF.map((f,i)=>`<button type="button" class="btn small ${i===fi?'primary':''}" data-f="${i}">${solved.includes(f.name)?'✅':f.em} ${f.name}</button>`).join('')}</div>
+   <div class="tg-tools"><label class="tg-chk"><input type="checkbox" id="tgLines" ${lines?'checked':''}> 조각 선 보기(쉬움)</label><button type="button" class="btn small" id="tgFlip">↔ 뒤집기</button><button type="button" class="btn small" id="tgHint">💡 힌트</button><button type="button" class="btn small" id="tgReset">🔄 처음부터</button></div>
+   <div class="tg-box sticker"><svg id="tgSvg" viewBox="0 0 10 12" role="img" aria-label="칠교판"></svg></div><div id="tgMsg"></div>`;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{PGrec.set('tg_fig',+b.dataset.f);viewTangram();});
+  const F=TGF[fi],all=F.p.flatMap(x=>x[1]);
+  const mnx=Math.min(...all.map(v=>v[0])),mxx=Math.max(...all.map(v=>v[0])),mny=Math.min(...all.map(v=>v[1])),mxy=Math.max(...all.map(v=>v[1]));
+  const ox=5-(mnx+mxx)/2,oy=3.1-(mny+mxy)/2;
+  const slots=F.p.map(([t,p])=>{const q=p.map(([x,y])=>[x+ox,y+oy]);return {t,p:q,c:tgC(q),pc:null};});
+  const home=[[1.6,7.9],[4.6,7.9],[7.4,7.7],[9.25,7.6],[7.3,10.8],[1.5,10.8],[4.3,10.8]];
+  const pcs=TG_SET.map((t,i)=>{const c=tgC(TG_SH[t]);return {t,i,loc:TG_SH[t].map(([x,y])=>[x-c[0],y-c[1]]),rot:90*R(0,3),flip:false,x:home[i][0],y:home[i][1],lock:false};});
+  let sel=null,drag=null,hints=0,won=false;
+  const svg=body.querySelector('#tgSvg');
+  const P=p=>p.map(v=>v[0].toFixed(3)+','+v[1].toFixed(3)).join(' ');
+  const draw=()=>{
+    const order=[...pcs].sort((a,b)=>(b.lock-a.lock)||((a===sel)-(b===sel)));
+    svg.innerHTML=`<rect x=".08" y="6.35" width="9.84" height="5.57" rx=".35" fill="#EEF4FB" stroke="#C9D7E8" stroke-width=".04"/>`
+      +slots.map(s=>`<polygon points="${P(s.p)}" fill="#3A3D5C" stroke="${lines?'#FFFFFF':'#3A3D5C'}" stroke-width="${lines?.05:.03}" stroke-linejoin="round"/>`).join('')
+      +order.map(pc=>`<polygon data-p="${pc.i}" class="tg-pc${pc.lock?' lock':''}${pc===sel?' sel':''}" points="${P(tgW(pc))}" fill="${TG_COL[pc.i]}" stroke="#2B2D42" stroke-width="${pc===sel?.09:.05}" stroke-linejoin="round"/>`).join('');
+  };
+  const snap=pc=>{const w=tgW(pc),c=tgC(w);
+    for(const s of slots){if(s.pc||s.t!==pc.t)continue;if(Math.hypot(c[0]-s.c[0],c[1]-s.c[1])>.8)continue;
+      if(tgSame(w,s.p)){pc.x+=s.c[0]-c[0];pc.y+=s.c[1]-c[1];pc.lock=true;s.pc=pc;if(sel===pc)sel=null;return true;}}
+    return false;};
+  const check=()=>{if(won||!slots.every(s=>s.pc))return;won=true;
+    if(!solved.includes(F.name)){solved.push(F.name);PGrec.set('tg_done',solved);}
+    pgWin('tangram');const nx=(fi+1)%TGF.length;
+    body.querySelector('#tgMsg').innerHTML=pgWinHTML(`${F.em} ${F.name} 완성!`,hints?`힌트 ${hints}번 썼어요. 다음엔 힌트 없이 도전!`:'힌트 없이 해냈어요! 대단해요!',`다음 모양: ${TGF[nx].name} ▶`);
+    body.querySelector('[data-again]').onclick=()=>{PGrec.set('tg_fig',nx);viewTangram();};
+    body.querySelectorAll('[data-f]')[fi].innerHTML='✅ '+F.name;};
+  const pt=e=>{const m=svg.getScreenCTM();if(!m)return [0,0];const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return [q.x,q.y];};
+  svg.addEventListener('pointerdown',e=>{const el=e.target.closest('.tg-pc');if(!el||won)return;const pc=pcs[+el.dataset.p];if(pc.lock)return;e.preventDefault();
+    sel=pc;const [x,y]=pt(e);drag={pc,x0:x,y0:y,px:pc.x,py:pc.y,moved:false};try{svg.setPointerCapture(e.pointerId);}catch(_){}draw();});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e),dx=x-drag.x0,dy=y-drag.y0;if(Math.hypot(dx,dy)>.15)drag.moved=true;if(!drag.moved)return;
+    const pc=drag.pc;pc.x=Math.min(9.7,Math.max(.3,drag.px+dx));pc.y=Math.min(11.7,Math.max(.3,drag.py+dy));
+    const el=svg.querySelector(`[data-p="${pc.i}"]`);if(el)el.setAttribute('points',P(tgW(pc)));});
+  const up=()=>{if(!drag)return;const pc=drag.pc;if(!drag.moved)pc.rot=(pc.rot+45)%360;drag=null;snap(pc);draw();check();};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  body.querySelector('#tgFlip').onclick=()=>{if(!sel||sel.lock){toast('먼저 뒤집을 조각을 톡 눌러 골라요');return;}sel.flip=!sel.flip;snap(sel);draw();check();};
+  body.querySelector('#tgReset').onclick=()=>viewTangram();
+  body.querySelector('#tgLines').onchange=e=>{lines=e.target.checked;PGrec.set('tg_lines',lines);draw();};
+  body.querySelector('#tgHint').onclick=()=>{if(won)return;
+    for(const pc of (sel&&!sel.lock?[sel]:[]).concat(pcs.filter(p=>!p.lock)))for(const s of slots){if(s.pc||s.t!==pc.t)continue;
+      for(const f of [false,true])for(let r=0;r<360;r+=45){const w=tgW({loc:pc.loc,rot:r,flip:f,x:s.c[0],y:s.c[1]});if(tgSame(w,s.p)){pc.rot=r;pc.flip=f;pc.x=s.c[0];pc.y=s.c[1];pc.lock=true;s.pc=pc;if(sel===pc)sel=null;hints++;draw();check();return;}}}};
+  draw();
+}
+
+/* ---------- 스도쿠 ---------- */
+function sdkMake(n,holes){
+  const br=n===9?3:2,bc=n/br,N=n*n;
+  const ok=(g,i,v)=>{const r=(i/n)|0,c=i%n;for(let k=0;k<n;k++){if(g[r*n+k]===v||g[k*n+c]===v)return false;}
+    const r0=r-r%br,c0=c-c%bc;for(let a=0;a<br;a++)for(let b=0;b<bc;b++)if(g[(r0+a)*n+c0+b]===v)return false;return true;};
+  const g=Array(N).fill(0);const nums=[...Array(n)].map((_,k)=>k+1);
+  const fill=i=>{if(i===N)return true;for(const v of shuffle(nums)){if(ok(g,i,v)){g[i]=v;if(fill(i+1))return true;g[i]=0;}}return false;};
+  fill(0);
+  const count=(p,lim)=>{let bi=-1,bc2=null;
+    for(let i=0;i<N;i++)if(!p[i]){const c=[];for(let v=1;v<=n;v++)if(ok(p,i,v))c.push(v);if(!c.length)return 0;if(!bc2||c.length<bc2.length){bi=i;bc2=c;if(c.length===1)break;}}
+    if(bi<0)return 1;let s=0;for(const v of bc2){p[bi]=v;s+=count(p,lim-s);if(s>=lim)break;}p[bi]=0;return s;};
+  const puz=g.slice();let made=0;
+  for(const i of shuffle([...Array(N).keys()])){if(made>=holes)break;const keep=puz[i];puz[i]=0;if(count(puz.slice(),2)!==1)puz[i]=keep;else made++;}
+  return {sol:g,puz,br,bc};
+}
+function viewSudoku(){
+  const lv=PGrec.get('sdk_lv','4');
+  const body=pgShell('sudoku',{levels:[['4','4×4 쉬움'],['6','6×6 보통'],['9','9×9 어려움']],lv,help:'<b>가로줄, 세로줄, 굵은 선 상자</b> 안에 같은 숫자가 두 번 나오지 않게 빈칸을 채워요. 칸을 누르고 아래 숫자를 눌러요.',onLv:v=>{PGrec.set('sdk_lv',v);viewSudoku();}});
+  const n=+lv,{sol,puz,br,bc}=sdkMake(n,{4:10,6:21,9:46}[n]);
+  const cur=puz.slice();let sel=cur.findIndex(v=>!v),miss=0,won=false;
+  const draw=()=>{
+    const sr=(sel/n)|0,scn=sel%n,sv=sel>=0?cur[sel]:0;
+    const cells=cur.map((v,i)=>{const r=(i/n)|0,c=i%n;const cls=['c'];
+      if(puz[i])cls.push('giv');else if(v&&v!==sol[i])cls.push('bad');
+      if(i===sel)cls.push('sel');else if(sel>=0&&(r===sr||c===scn||((r/br|0)===(sr/br|0)&&(c/bc|0)===(scn/bc|0))))cls.push('hl');
+      if(sv&&v===sv&&i!==sel)cls.push('same');
+      if(c%bc===bc-1&&c<n-1)cls.push('tr');if(r%br===br-1&&r<n-1)cls.push('tb');
+      return `<button type="button" class="${cls.join(' ')}" data-i="${i}" aria-label="${r+1}행 ${c+1}열 ${v||'빈칸'}">${v||''}</button>`;}).join('');
+    const left=k=>n-cur.filter((v,i)=>v===k&&v===sol[i]).length;
+    body.innerHTML=`<p class="hn-info">틀린 횟수 <b>${miss}</b> · 빈칸 <b>${cur.filter((v,i)=>v!==sol[i]).length}</b></p>
+      <div class="sdk n${n}" style="--n:${n}">${cells}</div>
+      <div class="sdk-pad">${[...Array(n)].map((_,k)=>`<button type="button" class="btn" data-v="${k+1}" ${left(k+1)?'':'disabled'}>${k+1}</button>`).join('')}<button type="button" class="btn" data-v="0">지우기</button></div>
+      <div class="pg-acts"><button type="button" class="btn small" id="sdkNew">🔄 새 문제</button></div><div id="sdkMsg"></div>`;
+    body.querySelectorAll('.sdk .c').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();});
+    body.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>put(+b.dataset.v));
+    body.querySelector('#sdkNew').onclick=()=>viewSudoku();
+    if(won)winMsg();
+  };
+  const winMsg=()=>{body.querySelector('#sdkMsg').innerHTML=pgWinHTML('스도쿠 완성!',miss?`틀린 횟수 ${miss}번. 다음엔 0번에 도전!`:'한 번도 안 틀렸어요! 완벽해요!');body.querySelector('[data-again]').onclick=()=>viewSudoku();};
+  const put=v=>{if(won||sel<0||puz[sel])return;if(v&&cur[sel]===v)return;cur[sel]=v;if(v&&v!==sol[sel])miss++;
+    if(cur.every((x,i)=>x===sol[i])){won=true;sel=-1;pgWin('sudoku');}draw();};
+  PGkey=e=>{const k=e.key;if(/^[0-9]$/.test(k)){const v=+k;if(v<=n){put(v);e.preventDefault();}}else if(k==='Backspace'||k==='Delete'){put(0);e.preventDefault();}
+    else if(sel>=0&&/^Arrow/.test(k)){const r=(sel/n)|0,c=sel%n;const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];sel=((r+d[0]+n)%n)*n+(c+d[1]+n)%n;draw();e.preventDefault();}};
+  draw();
+}
+
+/* ---------- 네모 그림 퍼즐(노노그램) ---------- */
+const NN5=[
+  ['하트','💖',['.#.#.','#####','#####','.###.','..#..']],
+  ['별','⭐',['..#..','#####','.###.','.#.#.','#...#']],
+  ['화살표','⬆️',['..#..','.###.','#.#.#','..#..','..#..']],
+  ['웃는 얼굴','😊',['.#.#.','.#.#.','.....','#...#','.###.']],
+  ['나무','🌲',['..#..','.###.','#####','..#..','..#..']],
+  ['우산','☂️',['.###.','#####','..#..','..#..','.##..']],
+  ['집','🏠',['..#..','.###.','#####','.#.#.','.###.']],
+  ['고양이','🐱',['#...#','##.##','#####','#.#.#','.###.']],
+  ['음표','🎵',['..##.','..#.#','..#..','###..','##...']]];
+const NN8=[
+  ['하트','💖',['.##..##.','########','########','########','.######.','..####..','...##...','........']],
+  ['고양이','🐱',['#......#','##....##','########','#.####.#','########','###..###','.######.','..####..']],
+  ['로봇','🤖',['..####..','.######.','.#.##.#.','.######.','..#..#..','.######.','#.####.#','..#..#..']],
+  ['크리스마스 트리','🎄',['...##...','..####..','.######.','..####..','.######.','########','...##...','...##...']],
+  ['자동차','🚗',['........','..####..','.#.##.#.','########','########','.##..##.','.##..##.','........']],
+  ['웃는 얼굴','😊',['..####..','.#....#.','#.#..#.#','#......#','#.#..#.#','#..##..#','.#....#.','..####..']]];
+function nnClue(line){const r=[];let c=0;for(const v of line){if(v)c++;else if(c){r.push(c);c=0;}}if(c)r.push(c);return r.length?r:[0];}
+function viewNono(){
+  const lv=PGrec.get('nn_lv','5');
+  const body=pgShell('nono',{levels:[['5','5×5'],['8','8×8'],['r','6×6 무작위']],lv,help:'줄 옆의 숫자는 <b>칠할 칸이 몇 개씩 붙어 있는지</b> 알려 줘요. 예) <b>2 1</b> → 2칸 칠하고, 한 칸 이상 띄우고, 1칸. 확실히 빈 칸은 ✖로 표시해 두면 편해요. 손가락으로 쭉 그어도 칠해져요.',onLv:v=>{PGrec.set('nn_lv',v);viewNono();}});
+  let pic;
+  if(lv==='r'){let g;do{g=[...Array(6)].map(()=>[...Array(6)].map(()=>Math.random()<.58?'#':'.').join(''));}while(g.some(r=>!r.includes('#')));pic=['멋진 무늬','✨',g];}
+  else{const L=lv==='8'?NN8:NN5,last=PGrec.get('nn_last','');pic=shuffle(L).find(p=>p[0]!==last)||L[0];PGrec.set('nn_last',pic[0]);}
+  const G=pic[2].map(r=>[...r].map(ch=>ch==='#'?1:0)),n=G.length;
+  const rows=G.map(nnClue),cols=G[0].map((_,j)=>nnClue(G.map(r=>r[j])));
+  const st=Array(n*n).fill(0);let mode=1,won=false,paint=null;
+  body.innerHTML=`<div class="nn-tools"><button type="button" class="btn small primary" data-m="1">⬛ 칠하기</button><button type="button" class="btn small" data-m="2">✖ 표시</button><button type="button" class="btn small" id="nnClear">🧽 모두 지우기</button><button type="button" class="btn small" id="nnNew">🔄 다른 그림</button></div>
+   <div class="nn-wrap"><table class="nono n${n}"><tr><th class="nn-corner"></th>${cols.map((c,j)=>`<th class="ct" data-c="${j}">${c.join('<br>')}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr><th class="rt" data-r="${i}">${r.join(' ')}</th>${G[i].map((_,j)=>`<td class="nc${(j+1)%5===0&&j<n-1?' v5':''}${(i+1)%5===0&&i<n-1?' h5':''}" data-i="${i*n+j}"></td>`).join('')}</tr>`).join('')}</table></div><div id="nnMsg"></div>`;
+  const tbl=body.querySelector('.nono');
+  const upd=i=>{const td=tbl.querySelector(`[data-i="${i}"]`);td.classList.toggle('s1',st[i]===1);td.classList.toggle('s2',st[i]===2);};
+  const same=(a,b)=>a.join(',')===b.join(',');
+  const check=()=>{let all=true;
+    for(let i=0;i<n;i++){const ok=same(nnClue(st.slice(i*n,i*n+n).map(v=>v===1)),rows[i]);tbl.querySelector(`[data-r="${i}"]`).classList.toggle('ok',ok);if(!ok)all=false;}
+    for(let j=0;j<n;j++){const ok=same(nnClue([...Array(n)].map((_,i)=>st[i*n+j]===1)),cols[j]);tbl.querySelector(`[data-c="${j}"]`).classList.toggle('ok',ok);if(!ok)all=false;}
+    if(all&&!won){won=true;tbl.classList.add('won');pgWin('nono');body.querySelector('#nnMsg').innerHTML=pgWinHTML(`${pic[1]} ${pic[0]} 완성!`,'숫자 힌트만 보고 그림을 찾아냈어요!');body.querySelector('[data-again]').onclick=()=>viewNono();}};
+  body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;body.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('primary',x===b));});
+  body.querySelector('#nnClear').onclick=()=>{if(won)return;st.fill(0);for(let i=0;i<n*n;i++)upd(i);check();};
+  body.querySelector('#nnNew').onclick=()=>viewNono();
+  tbl.addEventListener('pointerdown',e=>{if(won)return;const td=e.target.closest('td.nc');if(!td)return;e.preventDefault();const i=+td.dataset.i;paint=st[i]===mode?0:mode;st[i]=paint;upd(i);try{tbl.setPointerCapture(e.pointerId);}catch(_){}});
+  tbl.addEventListener('pointermove',e=>{if(paint===null)return;const el=document.elementFromPoint(e.clientX,e.clientY);const td=el&&el.closest&&el.closest('td.nc');if(!td||!tbl.contains(td))return;const i=+td.dataset.i;if(st[i]!==paint){st[i]=paint;upd(i);}});
+  const end=()=>{if(paint===null)return;paint=null;check();};
+  tbl.addEventListener('pointerup',end);tbl.addEventListener('pointercancel',end);
+  check();
+}
+
+/* ---------- 미로 탈출 ---------- */
+function mzMake(w,h){
+  const N=w*h,wall=[...Array(N)].map(()=>[1,1,1,1]),vis=new Uint8Array(N),st=[0],D=[[0,-1],[1,0],[0,1],[-1,0]];vis[0]=1;
+  while(st.length){const i=st[st.length-1],x=i%w,y=(i/w)|0,nb=[];
+    D.forEach(([dx,dy],d)=>{const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<w&&b<h&&!vis[b*w+a])nb.push([d,b*w+a]);});
+    if(!nb.length){st.pop();continue;}const [d,j]=pick(nb);wall[i][d]=0;wall[j][(d+2)%4]=0;vis[j]=1;st.push(j);}
+  return wall;
+}
+function viewMaze(){
+  const lv=PGrec.get('mz_lv','s');const w={s:7,m:11,l:15}[lv]||7,h=w;
+  const body=pgShell('maze',{levels:[['s','작은 미로'],['m','중간 미로'],['l','큰 미로']],lv,help:'🐹를 움직여 🧀까지 가요. 화살표 버튼이나 키보드 방향키를 누르거나, 미로 위에서 손가락으로 쓱 밀어요. 한 번 누르면 <b>갈림길까지 쭉</b> 달려가요!',onLv:v=>{PGrec.set('mz_lv',v);viewMaze();}});
+  const wall=mzMake(w,h),goal=w*h-1;let pos=0,path=[0],moves=0,won=false;const t0=Date.now();
+  let d='';for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=wall[y*w+x];if(c[0])d+=`M${x} ${y}h1`;if(c[3])d+=`M${x} ${y}v1`;if(x===w-1&&c[1])d+=`M${x+1} ${y}v1`;if(y===h-1&&c[2])d+=`M${x} ${y+1}h1`;}
+  body.innerHTML=`<div class="mz-box sticker"><svg id="mzSvg" viewBox="-.3 -.3 ${w+.6} ${h+.6}" role="img" aria-label="미로"><rect x="${w-.92}" y="${h-.92}" width=".84" height=".84" rx=".15" fill="#FFF3C4"/><polyline id="mzTrail" fill="none" stroke="#FF8FA3" stroke-width=".2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="${d}" stroke="#2B2D42" stroke-width=".12" stroke-linecap="round" fill="none"/><text x="${w-.5}" y="${h-.47}" font-size=".68" text-anchor="middle" dominant-baseline="central">🧀</text><text id="mzMe" font-size=".72" text-anchor="middle" dominant-baseline="central">🐹</text></svg></div>
+   <div class="mz-pad"><span></span><button type="button" class="btn" data-d="0" aria-label="위">⬆</button><span></span><button type="button" class="btn" data-d="3" aria-label="왼쪽">⬅</button><span class="mz-cnt" id="mzCnt">0걸음</span><button type="button" class="btn" data-d="1" aria-label="오른쪽">➡</button><span></span><button type="button" class="btn" data-d="2" aria-label="아래">⬇</button><span></span></div>
+   <div class="pg-acts"><button type="button" class="btn small" id="mzNew">🔄 새 미로</button></div><div id="mzMsg"></div>`;
+  const svg=body.querySelector('#mzSvg'),me=svg.querySelector('#mzMe'),tr=svg.querySelector('#mzTrail');
+  const draw=()=>{me.setAttribute('x',pos%w+.5);me.setAttribute('y',((pos/w)|0)+.53);tr.setAttribute('points',path.map(i=>(i%w+.5)+','+(((i/w)|0)+.5)).join(' '));body.querySelector('#mzCnt').textContent=moves+'걸음';};
+  const nb=(i,d)=>i+[-w,1,w,-1][d];
+  const step=d=>{if(won)return;let i=pos,moved=false,g=0;
+    while(!wall[i][d]&&g++<w*h){i=nb(i,d);moved=true;moves++;
+      if(path.length>1&&path[path.length-2]===i)path.pop();else path.push(i);
+      if(i===goal)break;const open=[0,1,2,3].filter(k=>!wall[i][k]);if(open.length!==2)break;const back=(d+2)%4;d=open.find(k=>k!==back);}
+    if(!moved)return;pos=i;draw();
+    if(pos===goal){won=true;const sec=Math.round((Date.now()-t0)/1000),bk='mz_best_'+lv,b=PGrec.get(bk,null),nb2=b==null||sec<b;if(nb2)PGrec.set(bk,sec);
+      pgWin('maze');body.querySelector('#mzMsg').innerHTML=pgWinHTML('치즈에 도착했어요! 🧀',`${sec}초 걸렸어요.${nb2?' 🎖️ 새 기록!':` (최고 기록 ${b}초)`}`);body.querySelector('[data-again]').onclick=()=>viewMaze();}};
+  body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>step(+b.dataset.d));
+  body.querySelector('#mzNew').onclick=()=>viewMaze();
+  let sw=null;svg.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY];e.preventDefault();});
+  svg.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;step(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));});
+  PGkey=e=>{const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d!=null){e.preventDefault();step(d);}};
+  draw();
+}
+
+/* ---------- 하노이 탑 ---------- */
+function viewHanoi(){
+  const lv=PGrec.get('hn_lv','3'),n=+lv;
+  const body=pgShell('hanoi',{levels:[['3','원판 3개'],['4','4개'],['5','5개'],['6','6개']],lv,help:'원판을 모두 <b>맨 오른쪽 기둥</b>으로 옮겨요. 한 번에 <b>맨 위 원판 하나만</b> 옮길 수 있고, <b>큰 원판은 작은 원판 위에 올릴 수 없어요.</b> 기둥을 눌러 원판을 들고, 다른 기둥을 눌러 내려놓아요.',onLv:v=>{PGrec.set('hn_lv',v);viewHanoi();}});
+  const pegs=[[...Array(n)].map((_,i)=>n-i),[],[]],min=2**n-1,COL=['#FF8FA3','#FFD23F','#4DA8FF','#2FCB82','#B58CFF','#FF9F43'];let sel=-1,moves=0,won=false;
+  const draw=()=>{
+    body.innerHTML=`<p class="hn-info">옮긴 횟수 <b>${moves}</b> · 가장 적게 옮기면 <b>${min}</b>번</p>
+      <div class="hn">${pegs.map((p,k)=>`<button type="button" class="peg${sel===k?' sel':''}" data-k="${k}" aria-label="${k+1}번 기둥">${p.map(s=>`<span class="disc" style="width:${26+s*(68/n)}%;background:${COL[s-1]}">${s}</span>`).join('')}</button>`).join('')}</div>
+      <div class="pg-acts"><button type="button" class="btn small" id="hnReset">🔄 처음부터</button></div><div id="hnMsg"></div>`;
+    body.querySelectorAll('.peg').forEach(b=>b.onclick=()=>tap(+b.dataset.k));
+    body.querySelector('#hnReset').onclick=()=>viewHanoi();
+    if(won){body.querySelector('#hnMsg').innerHTML=pgWinHTML(moves===min?'최소 횟수로 성공! 천재예요!':'성공! 탑을 다 옮겼어요!',moves===min?`딱 ${min}번 만에 옮겼어요.`:`${moves}번 옮겼어요. ${min}번 만에도 할 수 있어요. 도전!`,n<6&&moves===min?'원판 하나 더! ▶':'한 판 더!');
+      body.querySelector('[data-again]').onclick=()=>{if(n<6&&moves===min)PGrec.set('hn_lv',String(n+1));viewHanoi();};}
+  };
+  const tap=k=>{if(won)return;
+    if(sel<0){if(pegs[k].length)sel=k;}
+    else if(sel===k)sel=-1;
+    else{const a=pegs[sel],b=pegs[k],t=a[a.length-1];if(b.length&&b[b.length-1]<t){toast('큰 원판은 작은 원판 위에 올릴 수 없어요!');sel=-1;}
+      else{b.push(a.pop());moves++;sel=-1;if(pegs[2].length===n){won=true;pgWin('hanoi');}}}
+    draw();};
+  PGkey=e=>{if(/^[1-3]$/.test(e.key))tap(+e.key-1);};
+  draw();
+}
+
+/* ---------- 불 끄기 ---------- */
+function ltSolve(n,st){
+  const N=n*n,A=[];
+  for(let i=0;i<N;i++){const row=new Uint8Array(N+1),x=i%n,y=(i/n)|0;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<n&&b<n)row[b*n+a]=1;});row[N]=st[i];A.push(row);}
+  let r=0;const piv=[];
+  for(let c=0;c<N&&r<N;c++){let p=-1;for(let k=r;k<N;k++)if(A[k][c]){p=k;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    for(let k=0;k<N;k++)if(k!==r&&A[k][c])for(let j=c;j<=N;j++)A[k][j]^=A[r][j];piv.push(c);r++;}
+  for(let k=r;k<N;k++)if(A[k][N])return null;
+  const x=new Uint8Array(N);piv.forEach((c,k)=>x[c]=A[k][N]);return x;
+}
+function viewLights(){
+  const lv=PGrec.get('lt_lv','3'),n=+lv,N=n*n;
+  const body=pgShell('lights',{levels:[['3','3×3'],['4','4×4'],['5','5×5']],lv,help:'전구를 누르면 그 전구와 <b>위·아래·왼쪽·오른쪽</b> 전구가 함께 바뀌어요(켜짐 ↔ 꺼짐). 모든 전구를 꺼 보아요!',onLv:v=>{PGrec.set('lt_lv',v);viewLights();}});
+  const press=(s,i)=>{const x=i%n,y=(i/n)|0;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<n&&b<n)s[b*n+a]^=1;});};
+  const goal={3:R(2,4),4:R(4,6),5:R(6,8)}[n];const st=new Uint8Array(N);
+  do{st.fill(0);sample([...Array(N).keys()],goal).forEach(i=>press(st,i));}while(!st.some(v=>v));
+  let moves=0,won=false,hint=-1;
+  const draw=()=>{
+    body.innerHTML=`<p class="hn-info">누른 횟수 <b>${moves}</b> · 목표 <b>${goal}번</b> 안에!</p>
+      <div class="lt" style="--n:${n}">${[...st].map((v,i)=>`<button type="button" class="lb${v?' on':''}${i===hint?' hint':''}" data-i="${i}" aria-label="${v?'켜진':'꺼진'} 전구">${v?'💡':''}</button>`).join('')}</div>
+      <div class="pg-acts"><button type="button" class="btn small" id="ltHint">💡 힌트</button><button type="button" class="btn small" id="ltNew">🔄 새 문제</button></div><div id="ltMsg"></div>`;
+    body.querySelectorAll('.lb').forEach(b=>b.onclick=()=>{if(won)return;press(st,+b.dataset.i);moves++;hint=-1;
+      if(!st.some(v=>v)){won=true;pgWin('lights');}draw();});
+    body.querySelector('#ltHint').onclick=()=>{if(won)return;const x=ltSolve(n,st);hint=x?x.indexOf(1):-1;draw();};
+    body.querySelector('#ltNew').onclick=()=>viewLights();
+    if(won){body.querySelector('#ltMsg').innerHTML=pgWinHTML('불을 모두 껐어요! 🌙',moves<=goal?`${moves}번 만에 성공! 목표 달성!`:`${moves}번 만에 성공! 다음엔 ${goal}번 안에 도전!`);body.querySelector('[data-again]').onclick=()=>viewLights();}
+  };
+  draw();
+}
+
+/* ---------- 규칙 찾기 ---------- */
+const PT_EMO=[['🍎','🍌','🍇','🍓'],['🐶','🐱','🐰','🐻'],['🔴','🔵','🟡','🟢'],['⭐','🌙','☀️','☁️'],['🌷','🍀','🍄','🌻'],['🚗','🚲','🚀','⛵']];
+function ptMake(lv){
+  const nums=(seq,why,step)=>{const L=seq.length,hide=lv===1||Math.random()<.6?L-1:R(1,L-2),ans=seq[hide];
+    const c=new Set([ans]);for(const v of shuffle([ans+1,ans-1,ans+2,ans-2,ans+step,ans-step,ans+step*2,ans+10,ans-10]))if(c.size<4&&v>=0&&v!==ans&&Number.isInteger(v))c.add(v);
+    let g=3;while(c.size<4)c.add(ans+g++);
+    return {seq:seq.map(String),hide,ans:String(ans),ch:shuffle([...c]).map(String),why};};
+  const ar=(a,d,L=6)=>[...Array(L)].map((_,i)=>a+d*i);
+  const emo=()=>{const pats=lv===1?['AB','ABB','AAB','ABC']:lv===2?['ABB','AAB','ABC','AABB','ABCB','ABBC']:['AABB','ABCB','ABBC','ABCD','AABC','ABCCB'];
+    const pat=pick(pats),set=shuffle(pick(PT_EMO)),sym=c=>set['ABCD'.indexOf(c)];const L=Math.max(lv===1?7:8,pat.length*2+1);
+    const seq=[...Array(L)].map((_,i)=>sym(pat[i%pat.length])),hide=lv===1?L-1:R(Math.max(1,L-4),L-1);
+    return {seq,hide,ans:seq[hide],ch:shuffle(set.slice()),why:`${[...pat].map(sym).join('')} 묶음이 계속 되풀이돼요.`};};
+  const G={
+    1:[()=>{const d=R(1,5),a=R(0,10);return nums(ar(a,d),`${d}씩 커져요.`,d);},
+       ()=>{const d=R(1,3),a=d*5+R(1,8);return nums(ar(a,-d),`${d}씩 작아져요.`,d);},
+       ()=>{const d=pick([2,5,10]),a=d*R(0,5);return nums(ar(a,d),`${d}씩 뛰어 세었어요.`,d);},emo,emo],
+    2:[()=>{const d=R(3,12),a=R(1,30);return nums(ar(a,d),`${d}씩 커져요.`,d);},
+       ()=>{const d=R(3,9),a=d*6+R(1,20);return nums(ar(a,-d),`${d}씩 작아져요.`,d);},
+       ()=>{const a=R(1,3);return nums([...Array(5)].map((_,i)=>a*2**i),'앞의 수의 2배가 돼요.',a*4);},
+       ()=>{const p=R(2,6),q=R(1,5),s=[R(1,10)];for(let i=1;i<7;i++)s.push(s[i-1]+(i%2?p:q));return nums(s,`+${p} → +${q} → +${p} → +${q} … 번갈아 더해요.`,p);},
+       ()=>{const d0=R(1,3),s=[R(1,10)];for(let i=1;i<6;i++)s.push(s[i-1]+d0+i-1);return nums(s,`늘어나는 수가 ${d0}, ${d0+1}, ${d0+2}…처럼 1씩 커져요.`,d0+3);},emo],
+    3:[()=>{const k=pick([2,3]),a=R(1,3);return nums([...Array(5)].map((_,i)=>a*k**i),`앞의 수의 ${k}배가 돼요.`,a*k);},
+       ()=>{const a=16*R(1,6);return nums([...Array(5)].map((_,i)=>a/2**i),'앞의 수의 반(÷2)이 돼요.',a/8);},
+       ()=>{const s0=R(1,4);return nums(ar(s0,1).map(v=>v*v),`${s0}×${s0}, ${s0+1}×${s0+1}, ${s0+2}×${s0+2}…처럼 같은 수를 두 번 곱한 수예요.`,2*s0+5);},
+       ()=>{const s=[R(1,3),R(1,4)];while(s.length<7)s.push(s[s.length-1]+s[s.length-2]);return nums(s,'앞의 두 수를 더하면 다음 수가 돼요.',s[2]);},
+       ()=>{const d0=R(1,3),s=[R(1,10)];for(let i=1;i<6;i++)s.push(s[i-1]+d0+2*(i-1));return nums(s,`늘어나는 수가 ${d0}, ${d0+2}, ${d0+4}…처럼 2씩 커져요.`,4);},
+       ()=>{const p=R(4,9),q=R(1,p-2),s=[R(10,30)];for(let i=1;i<7;i++)s.push(s[i-1]+(i%2?p:-q));return nums(s,`+${p} → −${q} → +${p} → −${q} … 번갈아 계산해요.`,p);},emo]};
+  return pick(G[lv])();
+}
+function viewPattern(){
+  const lv=PGrec.get('pt_lv','1'),L=+lv;
+  const body=pgShell('pattern',{levels:[['1','쉬움(1~2학년)'],['2','보통(3~4학년)'],['3','어려움(5~6학년)']],lv,help:'늘어놓은 수나 그림에서 <b>규칙</b>을 찾아 <b>?</b>에 들어갈 것을 골라요. 모두 10문제!',onLv:v=>{PGrec.set('pt_lv',v);viewPattern();}});
+  const qs=[],seen=new Set();let guard=0;
+  while(qs.length<10&&guard++<300){const q=ptMake(L),k=q.seq.join(',')+'#'+q.hide;if(seen.has(k))continue;seen.add(k);qs.push(q);}
+  let idx=0,score=0;
+  const draw=()=>{
+    if(idx>=qs.length){const n=score>=10?3:score>=8?2:score>=6?1:0,bk='pt_best_'+lv,b=PGrec.get(bk,0);if(score>b)PGrec.set(bk,score);if(score>=8)pgWin('pattern');
+      body.innerHTML=`<div class="pt-card sticker pt-end"><div class="big">${['🙂','😊','😄','🤩'][n]}</div><h2>10문제 중 ${score}문제 맞혔어요!</h2><p class="stars" style="font-size:34px">${'★'.repeat(n)}${'☆'.repeat(3-n)}</p><p class="muted">최고 기록: ${Math.max(score,b)}문제</p>
+        <div class="pg-acts"><button type="button" class="btn primary" id="ptAgain">다시 도전!</button>${L<3&&score>=8?`<button type="button" class="btn" id="ptUp">더 어려운 단계 ▶</button>`:''}<a class="btn" href="#pg">다른 놀이</a></div></div>`;
+      body.querySelector('#ptAgain').onclick=()=>viewPattern();const u=body.querySelector('#ptUp');if(u)u.onclick=()=>{PGrec.set('pt_lv',String(L+1));viewPattern();};return;}
+    const q=qs[idx];let done=false;
+    body.innerHTML=`<div class="pt-card sticker"><div class="pt-top"><span class="chip">${idx+1} / ${qs.length}</span><span>맞힌 문제 ⭐ ${score}</span></div>
+      <div class="pt-seq">${q.seq.map((v,i)=>`<span class="${i===q.hide?'q':''}">${i===q.hide?'?':v}</span>`).join('')}</div>
+      <div class="pt-ch">${q.ch.map((c,i)=>`<button type="button" class="btn" data-c="${i}">${c}</button>`).join('')}</div><div id="ptFb"></div></div>`;
+    body.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(done)return;done=true;const v=q.ch[+b.dataset.c],ok=v===q.ans;if(ok)score++;
+      body.querySelectorAll('[data-c]').forEach(x=>{const c=q.ch[+x.dataset.c];x.classList.toggle('right',c===q.ans);if(x===b&&!ok)x.classList.add('wrong');x.disabled=true;});
+      const qq=body.querySelector('.pt-seq .q');qq.textContent=q.ans;qq.classList.add(ok?'good':'miss');
+      body.querySelector('#ptFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="face">${ok?'🎉':'🤔'}</div><div><b>${ok?pick(PRAISE):'정답은 '+q.ans}</b><div>${q.why}</div><button type="button" class="btn primary small" id="ptNext" style="margin-top:8px">${idx+1<qs.length?'다음 문제 ▶':'결과 보기 ▶'}</button></div></div>`;
+      body.querySelector('#ptNext').onclick=()=>{idx++;draw();};});
+  };
+  draw();
+}
+
 </script>
 <script>
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}}catch(e){}
