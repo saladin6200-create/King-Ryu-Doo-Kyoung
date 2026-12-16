@@ -15,9 +15,69 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Single+Day&family=Gowun+Dodum&family=Fredoka:wght@500;600&display=swap">
 <style>
 /* 똑똑 공부방 — 만화 스티커 스타일: 굵은 잉크 테두리 + 오프셋 그림자, 모눈 공책 배경 */
+/* ---------- 곰도리 오프닝 (하루 한 번, 누르면 건너뛰기) ---------- */
+html.intro-on,html.intro-on body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 42%,#FFF6CC 0,#FFE27A 45%,#FFD23F 100%);transition:opacity .4s ease,transform .4s ease;-webkit-tap-highlight-color:transparent}
+#intro.bye{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro:focus{outline:none}
+.intro-in{display:flex;flex-direction:column;align-items:center;padding:20px;text-align:center}
+/* 장면: ①옆모습으로 걸어 들어오기(0~1.5초) ②가운데서 앞으로 돌아서기(1.5~1.9초) ③책 꺼내 펼치기(1.95~2.6초)
+   ④가나다·ABC·123 튀어나오기(2.6~3.1초) ⑤손 흔들며 인사(3.2초~) ⑥제목(3.7초~) */
+.intro-stage{position:relative;width:340px;height:450px;max-width:100%}
+.ib-walker{position:absolute;left:50%;bottom:0;width:270px;margin-left:-135px;animation:ibWalk 1.5s cubic-bezier(.3,.5,.4,1) both}
+.ib-side{position:absolute;left:0;bottom:0;width:270px;height:297px;overflow:visible;transform-origin:50% 100%;animation:ibTurnOut .12s ease-in 1.5s forwards}
+.ib-hop{animation:ibHop .3s ease-in-out 5}
+.ib-legF,.ib-legB,.ib-armF,.ib-armB{transform-box:fill-box;transform-origin:50% 15%;animation:ibSwing .3s ease-in-out 5 alternate}
+.ib-legB,.ib-armF{animation-direction:alternate-reverse}
+.intro-bear{display:block;width:270px;height:297px;overflow:visible;transform-origin:50% 100%;animation:ibTurnIn .32s cubic-bezier(.3,1.5,.5,1) 1.62s both}
+.ib-shadow{fill:rgba(120,80,0,.18)}
+.ib-arm-hang{opacity:0;animation:ibHide .01s 3.2s both}
+.ib-arm{transform-box:view-box;transform-origin:140px 158px;animation:ibShow .01s 3.2s both,ibWave .45s ease-in-out 3.2s 6 alternate both}
+.ib-eyes{transform-box:fill-box;transform-origin:center;animation:ibBlink 2.6s 2s infinite}
+.ib-book{position:absolute;left:50%;bottom:8px;width:134px;height:94px;margin-left:-67px;overflow:visible}
+.ib-book-c{opacity:0;animation:ibPop .35s cubic-bezier(.3,1.6,.5,1) 1.95s both,ibHide .01s 2.35s forwards}
+.ib-book-o{animation:ibOpen .4s cubic-bezier(.3,1.6,.5,1) 2.35s both}
+.ib-chip{position:absolute;left:50%;bottom:55px;z-index:2;padding:4px 12px;border:3px solid var(--ink);border-radius:16px;box-shadow:2px 3px 0 var(--ink);
+  font-family:'Single Day','Jua',sans-serif;font-size:26px;line-height:1.1;color:var(--ink);white-space:nowrap;
+  transform:translate(-50%,0) translate(var(--x),var(--y)) rotate(var(--r,0deg));animation:ibFly .7s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+.ib-chip:nth-of-type(odd){--r:-8deg}.ib-chip:nth-of-type(even){--r:8deg}
+.ib-spark{position:absolute;font-size:22px;color:#fff;text-shadow:0 0 6px #FFB800;animation:ibTwinkle 1.2s ease-in-out var(--d) infinite both}
+/* 말풍선: 동글동글 구름 모양 + 작은 동그라미 꼬리 (곰 머리 위, 글자 카드와 안 겹치는 자리) */
+.intro-bubble{position:absolute;left:50%;top:4px;z-index:3;transform:translateX(-50%);padding:12px 24px 10px;background:#FFF5F8;border:3px solid var(--ink);border-radius:999px;white-space:nowrap;
+  box-shadow:0 4px 0 var(--ink),inset 0 -5px 0 #FFE3E9;font-family:'Single Day','Jua',sans-serif;font-size:clamp(22px,6.2vw,27px);color:var(--ink);
+  animation:ibBubble .5s cubic-bezier(.3,1.6,.5,1) 3.3s both}
+.intro-bubble b{color:#FF6F91;font-weight:400}
+.intro-bubble::before,.intro-bubble::after{content:'';position:absolute;background:#FFF5F8;border:3px solid var(--ink);border-radius:50%}
+.intro-bubble::before{left:50%;bottom:-20px;width:16px;height:16px;margin-left:-4px}
+.intro-bubble::after{left:50%;bottom:-36px;width:10px;height:10px;margin-left:4px}
+.intro-title{margin:8px 0 0;font-family:'Single Day','Jua',sans-serif;font-weight:400;font-size:clamp(50px,14vw,70px);line-height:1.1;letter-spacing:2px;
+  color:var(--ink)}
+.intro-title span{-webkit-text-stroke:2px var(--ink);text-shadow:3px 4px 0 var(--ink)}
+.intro-title span:nth-child(1){color:#FF8FA3}.intro-title span:nth-child(2){color:#FFB800}.intro-title span:nth-child(3){color:#4DA8FF}
+.intro-title span:nth-child(4){color:#2FCB82}.intro-title span:nth-child(5){color:#B67CFF}
+.intro-title span{display:inline-block;animation:ibPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.intro-title span:nth-child(1){animation-delay:3.7s}.intro-title span:nth-child(2){animation-delay:3.8s}
+.intro-title span:nth-child(3){animation-delay:3.95s}.intro-title span:nth-child(4){animation-delay:4.05s}.intro-title span:nth-child(5){animation-delay:4.15s}
+.intro-skip{margin:12px 0 0;font-size:14px;color:rgba(43,45,66,.6);animation:ibFade .5s 1s both}
+@keyframes ibWalk{from{transform:translateX(-75vw)}to{transform:none}}
+@keyframes ibHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ibSwing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes ibTurnOut{from{transform:none;opacity:1}to{transform:scaleX(0);opacity:0}}
+@keyframes ibTurnIn{0%{transform:scaleX(0) scaleY(.96);opacity:1}100%{transform:none;opacity:1}}
+@keyframes ibOpen{0%{transform:scale(.6,.9);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ibFly{0%{transform:translate(-50%,0) scale(.2);opacity:0}100%{transform:translate(-50%,0) translate(var(--x),var(--y)) rotate(var(--r,0deg));opacity:1}}
+@keyframes ibTwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes ibBubble{0%{transform:translateX(-50%) scale(0);opacity:0}100%{transform:translateX(-50%);opacity:1}}
+@keyframes ibHide{from{opacity:1}to{opacity:0}}
+@keyframes ibShow{from{opacity:0}to{opacity:1}}
+@keyframes ibWave{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+@keyframes ibBlink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes ibPop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ibFade{from{opacity:0}to{opacity:1}}
 :root{
   --ink:#2B2D42;
   --paper:#F3F9FF;
@@ -281,7 +341,7 @@ h3{font-size:20px}
   .sheet{box-shadow:none;padding:0;max-width:none;margin:0}
   .sheet.page-break{break-before:page}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(#intro):not(#intro *){animation:none!important;transition:none!important}}
 
 /* 학번 입력 · 전송 */
 .sid-in{width:100%;max-width:220px;font-size:32px;text-align:center;letter-spacing:8px;font-family:var(--f-display)}
@@ -481,6 +541,75 @@ h3{font-size:20px}
 </style>
 </head>
 <body>
+<div id="intro" role="button" tabindex="0" aria-label="곰도리 오프닝, 누르면 시작해요">
+  <div class="intro-in">
+   <div class="intro-stage">
+    <div class="intro-bubble">오늘도 같이 공부해 볼까? <b>♥</b></div>
+    <span class="ib-chip" style="--x:-132px;--y:-115px;--d:2.6s;background:#FFE3E9">가나다</span>
+    <span class="ib-chip" style="--x:132px;--y:-115px;--d:2.75s;background:#D8F7E8">ABC</span>
+    <span class="ib-chip" style="--x:-130px;--y:-215px;--d:2.9s;background:#DCEEFF">123</span>
+    <span class="ib-chip" style="--x:130px;--y:-215px;--d:3.05s;background:#FFF6CC">✏️</span>
+    <span class="ib-spark" style="left:12%;top:30%;--d:3.4s">✦</span><span class="ib-spark" style="right:10%;top:26%;--d:3.6s">✦</span><span class="ib-spark" style="left:46%;top:42%;--d:3.8s">✦</span>
+    <div class="ib-walker">
+    <svg class="ib-side" viewBox="0 0 200 220" aria-hidden="true">
+      <ellipse class="ib-shadow" cx="100" cy="214" rx="56" ry="6"/>
+      <g class="ib-hop">
+      <ellipse class="ib-legB" cx="84" cy="198" rx="15" ry="19" fill="#8E5626"/>
+      <ellipse class="ib-armB" cx="108" cy="166" rx="11" ry="23" fill="#8E5626"/>
+      <circle cx="90" cy="46" r="17" fill="#A8692F"/>
+      <ellipse cx="98" cy="168" rx="50" ry="44" fill="#B9783F"/>
+      <ellipse cx="122" cy="178" rx="22" ry="27" fill="#F6DDB5"/>
+      <rect x="38" y="128" width="36" height="60" rx="14" fill="#E8604C" stroke="#B9452F" stroke-width="3"/><rect x="42" y="152" width="22" height="22" rx="7" fill="#F27F6C"/>
+      <path d="M72 132q20-6 30 14" fill="none" stroke="#B9452F" stroke-width="6" stroke-linecap="round"/>
+      <ellipse class="ib-legF" cx="112" cy="200" rx="15" ry="19" fill="#A8692F"/>
+      <ellipse class="ib-armF" cx="100" cy="168" rx="12" ry="25" fill="#A8692F"/>
+      <circle cx="132" cy="48" r="19" fill="#B9783F"/><circle cx="132" cy="48" r="10" fill="#F2B8A0"/>
+      <circle cx="112" cy="94" r="55" fill="#B9783F"/>
+      <ellipse cx="158" cy="110" rx="24" ry="18" fill="#F6DDB5"/>
+      <ellipse cx="179" cy="102" rx="8.5" ry="6.5" fill="#3B2314"/>
+      <path d="M176 114q-6 7-15 3" fill="none" stroke="#3B2314" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="132" cy="110" rx="9" ry="5.5" fill="#FF8FA3" opacity=".55"/>
+      <ellipse cx="141" cy="86" rx="6.5" ry="8" fill="#3B2314"/><circle cx="143.5" cy="83" r="2.2" fill="#fff"/>
+      </g>
+    </svg>
+    <svg class="intro-bear" viewBox="0 0 200 220" aria-hidden="true">
+      <ellipse class="ib-shadow" cx="100" cy="214" rx="56" ry="6"/>
+      <ellipse class="ib-foot ib-f1" cx="78" cy="212" rx="20" ry="10" fill="#A8692F"/><ellipse class="ib-foot ib-f2" cx="122" cy="212" rx="20" ry="10" fill="#A8692F"/>
+      <ellipse cx="100" cy="176" rx="54" ry="42" fill="#B9783F"/>
+      <ellipse cx="100" cy="184" rx="33" ry="27" fill="#F6DDB5"/>
+      <path d="M52 150q-10 30 4 52h12q-6-26 2-50z" fill="#E8604C"/><path d="M148 150q10 30-4 52h-12q6-26-2-50z" fill="#E8604C"/>
+      <ellipse cx="54" cy="178" rx="14" ry="22" fill="#A8692F" transform="rotate(25 54 178)"/>
+      <ellipse class="ib-arm-hang" cx="146" cy="178" rx="14" ry="22" fill="#A8692F" transform="rotate(-25 146 178)"/>
+      <g class="ib-arm"><ellipse cx="160" cy="132" rx="14" ry="27" fill="#A8692F" transform="rotate(32 160 132)"/><ellipse cx="168" cy="112" rx="9" ry="8" fill="#F6DDB5"/></g>
+      <circle cx="52" cy="46" r="21" fill="#B9783F"/><circle cx="148" cy="46" r="21" fill="#B9783F"/>
+      <circle cx="52" cy="46" r="11" fill="#F2B8A0"/><circle cx="148" cy="46" r="11" fill="#F2B8A0"/>
+      <circle cx="100" cy="94" r="58" fill="#B9783F"/>
+      <ellipse cx="100" cy="116" rx="27" ry="20" fill="#F6DDB5"/>
+      <ellipse cx="66" cy="110" rx="10" ry="6" fill="#FF8FA3" opacity=".55"/><ellipse cx="134" cy="110" rx="10" ry="6" fill="#FF8FA3" opacity=".55"/>
+      <g class="ib-eyes"><ellipse cx="78" cy="88" rx="6.5" ry="8" fill="#3B2314"/><ellipse cx="122" cy="88" rx="6.5" ry="8" fill="#3B2314"/><circle cx="80.5" cy="85" r="2.2" fill="#fff"/><circle cx="124.5" cy="85" r="2.2" fill="#fff"/></g>
+      <ellipse cx="100" cy="106" rx="9" ry="6.5" fill="#3B2314"/>
+      <path d="M100 112v5M100 117q-7 7-14 1M100 117q7 7 14 1" fill="none" stroke="#3B2314" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="ib-book ib-book-c" viewBox="0 0 100 70" aria-hidden="true"><rect x="22" y="6" width="56" height="58" rx="6" fill="#4DA8FF" stroke="#2B2D42" stroke-width="4"/><rect x="30" y="18" width="40" height="10" rx="3" fill="#fff"/><path d="M28 6v58" stroke="#2B2D42" stroke-width="3"/></svg>
+    <svg class="ib-book ib-book-o" viewBox="0 0 100 70" aria-hidden="true"><path d="M50 14Q30 2 6 8v52q24-6 44 6q20-12 44-6V8Q70 2 50 14z" fill="#fff" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/><path d="M50 14v52" stroke="#2B2D42" stroke-width="3"/><path d="M14 22q14-3 28 2M14 32q14-3 28 2M14 42q14-3 28 2M58 24q14-5 28-2M58 34q14-5 28-2M58 44q14-5 28-2" stroke="#9AA3C0" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+   </div>
+    <h1 class="intro-title"><span>똑</span><span>똑</span> <span>공</span><span>부</span><span>방</span></h1>
+    <p class="intro-skip">화면을 누르면 바로 시작해요</p>
+  </div>
+</div>
+<script>
+(function(){var el=document.getElementById('intro');if(!el)return;
+  var d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),force=/[?&]intro=1/.test(location.search),seen=null;
+  try{seen=localStorage.getItem('ddok_intro_day');}catch(e){}
+  if(seen===day&&!force){el.parentNode.removeChild(el);return;}
+  try{localStorage.setItem('ddok_intro_day',day);}catch(e){}
+  document.documentElement.classList.add('intro-on');
+  var done=false;function close(){if(done)return;done=true;el.classList.add('bye');document.documentElement.classList.remove('intro-on');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},450);}
+  el.addEventListener('click',close);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')close();});
+  if(!force)setTimeout(close,6000);
+})();
+</script>
 <header class="top"><div class="top-in">
   <button type="button" class="logo" id="homeBtn" aria-label="처음 화면"><b>똑똑</b>공부방</button>
   <nav class="crumb" id="crumb" aria-label="현재 위치"></nav>
